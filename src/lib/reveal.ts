@@ -12,23 +12,12 @@ function parts(el: Element): Element[] {
 	return group ? [...el.children].flatMap(parts) : [el];
 }
 
-/** The paper strips fall down one after the other. */
-function drop(strips: Element) {
-	strips.querySelectorAll('.strip, .paper').forEach((el, i) =>
-		el.animate([{ transform: 'rotateX(-80deg)' }, { transform: getComputedStyle(el).transform }], {
-			duration: 700,
-			delay: i * 40,
-			easing: 'cubic-bezier(0.3, 1.3, 0.5, 1)',
-			fill: 'backwards'
-		})
-	);
-}
-
 export function reveal(): () => void {
 	if (lessMotion()) return () => {};
 	const targets = [...document.querySelectorAll('main section:not(.hero) > .wrap > *, footer > *, .strips')]
 		.flatMap((el) => (el.matches('.strips') ? [el] : parts(el)))
-		.filter((el) => el.getBoundingClientRect().top > innerHeight);
+		// The strips also fall if their top is already on the first screen.
+		.filter((el) => el.getBoundingClientRect().top > innerHeight * (el.matches('.strips') ? 0.6 : 1));
 	const seen = new IntersectionObserver(
 		(entries) => {
 			let turn = 0;
@@ -36,8 +25,8 @@ export function reveal(): () => void {
 				if (!isIntersecting) continue;
 				seen.unobserve(target);
 				target.classList.remove('is-below');
-				if (target.matches('.strips')) drop(target);
-				else rise(target, { from: 32, duration: 650, delay: Math.min(turn++, 6) * 80 });
+				// The paper strips have their own movement, in TearStrips.svelte.
+				if (!target.matches('.strips')) rise(target, { from: 32, duration: 650, delay: Math.min(turn++, 6) * 80 });
 			}
 		},
 		// The large top margin also shows the content that a fast scroll jumps over.

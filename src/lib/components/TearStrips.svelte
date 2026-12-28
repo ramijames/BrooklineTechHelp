@@ -121,7 +121,7 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.strip,
 		.paper {
-			transition: transform 0.18s ease-out;
+			transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
 		}
 		/* The strips fall down when they scroll into view. */
 		.strips:global(.is-below) > :is(.strip, .paper) {

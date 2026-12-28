@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	/** Width and height of the desktop and the mobile file. */
 	const SIZES = {
-		'mouse-and-laptop': [744, 396, 360, 191],
+		'mouse-and-laptop': [521, 277, 360, 191],
 		cable: [1440, 1004, 390, 789],
 		'mouse-waving': [264, 264, 129, 129],
 		'phone-with-magnifier': [464, 478, 198, 205],

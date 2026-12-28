@@ -158,6 +158,10 @@
 			top: calc(var(--dy) * var(--u));
 			width: calc(var(--dw) * var(--u));
 		}
+		/* This headline is lower and has two lines. */
+		.cabled {
+			--u: calc(max(min(100vw, 1440px, (100svh - 212px) * 2.36), 820px) / 1440);
+		}
 		/* The cable goes around the headline, so the drawing starts where the text starts. */
 		.cabled .stage {
 			width: calc(1440 * var(--u));

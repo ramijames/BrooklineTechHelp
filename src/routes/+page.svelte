@@ -46,7 +46,7 @@
 	jsonLd={business}
 />
 
-<Hero cable drawing="mouse-and-laptop" desktop={[606, 72, 744]} mobile={[18, 40, 360]} start={[409, 211]}>
+<Hero cable drawing="mouse-and-laptop" desktop={[829, 84, 521]} mobile={[18, 40, 360]} start={[318, 211]}>
 	{#snippet title()}Computer help <br />in your home{/snippet}
 	{#snippet text()}
 		<p>Patient help for people in Brookline for their computers, phones, Wi-Fi and printers.</p>

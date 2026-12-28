@@ -7,7 +7,9 @@ for (const n of names)
 		test(`${n}-${v}`, () => {
 			const s = readFileSync(`static/drawings/${n}-${v}.svg`, 'utf8');
 			expect(s).toContain('viewBox');
-			expect(s).toContain(v === 'desktop' ? 'stroke-width="6"' : 'stroke-width="4"');
+			// The page shows this drawing at 70% of its size, so that its lines are also 6 px wide.
+			const line = v === 'mobile' ? '4' : n === 'mouse-and-laptop' ? '8.571' : '6';
+			expect(s).toContain(`stroke-width="${line}"`);
 			expect(s).not.toMatch(/<image|href="http/);
 			expect(s).not.toMatch(/"(white|black|#fff|#ffffff|#000|#000000)"/i);
 		});
