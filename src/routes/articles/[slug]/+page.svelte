@@ -28,7 +28,6 @@
 <Seo title={a.title} description={a.summary} {path} type="article" jsonLd={ld} />
 
 <Hero
-	{contact}
 	drawing={a.type === 'advisory' ? 'padlock' : 'phone-with-magnifier'}
 	desktop={[898, 155, 464]}
 	start={[263, 251]}

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 
-const names = ['mouse-and-laptop', 'cable', 'mouse-waving', 'phone-with-magnifier', 'phone-with-magnifier-dark', 'two-phones', 'printer-and-router', 'clock', 'smartphone', 'padlock', 'unplugged-plug'];
+const names = ['mouse-and-laptop', 'cable', 'mouse-waving', 'phone-with-magnifier', 'laptop-with-bug', 'two-phones', 'printer-and-router', 'clock', 'smartphone', 'padlock', 'unplugged-plug'];
 for (const n of names)
 	for (const v of ['desktop', 'mobile'])
 		test(`${n}-${v}`, () => {

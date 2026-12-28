@@ -52,14 +52,16 @@
 		min-width: 0;
 		background: var(--shell);
 		color: var(--ink);
-		margin-top: -1px;
 	}
 	.strip,
 	.paper {
 		display: flex;
 		justify-content: center;
-		height: clamp(236px, 212px + 6.095vw, 300px);
-		padding-top: clamp(28px, 25px + 0.762vw, 36px);
+		/* The tilted top edges start above the section, so that no gap shows. */
+		--over: 24px;
+		margin-top: calc(var(--over) * -1);
+		height: calc(clamp(236px, 212px + 6.095vw, 300px) + var(--over));
+		padding-top: calc(clamp(28px, 25px + 0.762vw, 36px) + var(--over));
 		border-inline: 1px solid var(--ink);
 		font-size: clamp(20px, 13.7px + 0.99vw, 28px);
 		font-weight: 700;
@@ -79,6 +81,7 @@
 		clip-path: polygon(0 0, 100% 0, 100% 60%, 89% 60.4%, 78% 56.2%, 67% 57%, 55% 52%, 44% 52.8%, 33% 46.6%, 22% 47.4%, 11% 42.5%, 0 43.3%);
 	}
 	.off {
+		margin-top: -1px;
 		height: 60px;
 	}
 	.cut0 {
@@ -111,7 +114,11 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.strip,
 		.paper {
-			transition: transform 0.4s ease-out;
+			transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+		}
+		/* The strips fall down when they scroll into view. */
+		.strips:global(.is-below) > :is(.strip, .paper) {
+			transform: rotateX(-80deg);
 		}
 		.strip:hover,
 		.paper:hover {

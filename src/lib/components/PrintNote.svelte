@@ -30,7 +30,7 @@
 			<TornLine />
 			<ol>
 				{#each steps as step, i (step)}
-					<li class="heading"><span>{i + 1}.</span> <span>{step}</span></li>
+					<li><span>{i + 1}.</span> <span>{step}</span></li>
 				{/each}
 			</ol>
 			<TornLine />
@@ -59,16 +59,23 @@
 		font-weight: 700;
 		cursor: pointer;
 	}
+	button:hover,
 	button:focus-visible {
-		outline-color: var(--fg);
-	}
-	button:hover {
-		text-decoration: underline;
+		outline: 6px solid var(--fg);
+		outline-offset: 6px;
 	}
 	li {
 		display: flex;
 		gap: 0.3em;
-		padding-block: 0.08em;
+		padding-block: 0.15em;
+		font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.9rem);
+		font-weight: 800;
+		line-height: 1.2;
+	}
+	@media print {
+		li {
+			font-size: 3.5rem;
+		}
 	}
 	.phone {
 		white-space: nowrap;

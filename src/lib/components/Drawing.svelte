@@ -5,7 +5,7 @@
 		cable: [1440, 1004, 390, 789],
 		'mouse-waving': [264, 264, 129, 129],
 		'phone-with-magnifier': [464, 478, 198, 205],
-		'phone-with-magnifier-dark': [464, 478, 268, 276],
+		'laptop-with-bug': [464, 478, 268, 276],
 		'two-phones': [602, 420, 344, 240],
 		'printer-and-router': [660, 363, 342, 188],
 		clock: [464, 478, 198, 205],

@@ -5,6 +5,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import Points from '$lib/components/Points.svelte';
 	import Rows from '$lib/components/Rows.svelte';
+	import Photo from '$lib/components/Photo.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import Steps from '$lib/components/Steps.svelte';
@@ -13,7 +14,7 @@
 	const contact = $derived(data.contact);
 
 	const facts: { icon: IconName; text: string }[] = [
-		{ icon: 'price', text: '$75/h' },
+		{ icon: 'price', text: '$75 an hour' },
 		{ icon: 'cal', text: 'Free to cancel' },
 		{ icon: 'shield', text: 'Fully insured' },
 		{ icon: 'card', text: 'Easy payment' },
@@ -27,7 +28,7 @@
 	path="/parents"
 />
 
-<Hero {contact} tone="ink" bottom={7} drawing="two-phones" desktop={[899, 427, 473]} mobile={[105, 52, 267]} start={[263, 236]}>
+<Hero tone="ink" bottom={7} drawing="two-phones" desktop={[899, 427, 473]} mobile={[105, 52, 267]} start={[263, 236]}>
 	{#snippet title()}Computer help <br />for your <br />parents{/snippet}
 	{#snippet text()}<p>You don’t always have the time to help. We visit your parents at home in Brookline.</p>{/snippet}
 	{#snippet actions()}
@@ -61,7 +62,7 @@
 
 <Section tone="ink" top={4} bottom={5}>
 	<div class="who">
-		<img src="/photos/rami.webp" width="960" height="1280" alt="Rami, with glasses and headphones" loading="lazy" />
+		<Photo />
 		<div class="text">
 			<h2 class="heading">In good hands</h2>
 			<p>This is Rami, who visits your loved one. We treat your parents the way we want our own parents to be treated.</p>
@@ -143,6 +144,8 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
+		line-height: 1.2;
+		white-space: nowrap;
 	}
 	.who {
 		display: grid;
@@ -153,25 +156,20 @@
 		gap: 1.5rem;
 		align-content: start;
 	}
-	img {
-		width: 100%;
-		max-width: 480px;
-		height: auto;
-		aspect-ratio: 3 / 4;
-		object-fit: cover;
-	}
 	@media (min-width: 43.75em) {
 		.facts {
 			grid-template-columns: 1fr 1fr;
 		}
 	}
-	@media (min-width: 85em) {
-		.facts {
-			display: flex;
-			justify-content: space-between;
-		}
-	}
 	@media (min-width: 68.75em) {
+		/* Five equal columns, with the icon above its label. */
+		.facts {
+			grid-template-columns: repeat(5, 1fr);
+		}
+		.facts li {
+			display: grid;
+			justify-items: start;
+		}
 		.who {
 			grid-template-columns: 480px 1fr;
 			gap: 96px;

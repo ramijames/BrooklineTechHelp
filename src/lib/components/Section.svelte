@@ -16,13 +16,14 @@
 
 <section class={[tone, joined && 'joined', flat && 'flat']}>
 	{#if top}<img class="edge top" src="/paper/edge-{top}.svg" alt="" />{/if}
-	<div class="wrap stack">{@render children?.()}</div>
 	{#if bottom}<img class="edge bottom" src="/paper/edge-{bottom}.svg" alt="" />{/if}
+	<div class="wrap stack">{@render children?.()}</div>
 </section>
 
 <style>
 	section {
 		position: relative;
+		isolation: isolate;
 		padding-block: var(--space);
 	}
 	.ink {
@@ -51,7 +52,7 @@
 		bottom: -1px;
 	}
 	.stack {
+		/* No z-index here: it stops the blend of the photo with the background. */
 		position: relative;
-		z-index: 1;
 	}
 </style>

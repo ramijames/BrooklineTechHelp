@@ -2,7 +2,6 @@
 	import Button from '$lib/components/Button.svelte';
 	import Families from '$lib/components/Families.svelte';
 	import Hero from '$lib/components/Hero.svelte';
-	import Icon from '$lib/components/Icon.svelte';
 	import Phone from '$lib/components/Phone.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import Seo from '$lib/components/Seo.svelte';
@@ -18,7 +17,7 @@
 	path="/contact"
 />
 
-<Hero {contact} drawing="smartphone" desktop={[918, 76, 444]} mobile={[174, 50, 198]} start={[286, 241]}>
+<Hero drawing="smartphone" desktop={[918, 76, 444]} mobile={[174, 50, 198]} start={[286, 241]}>
 	{#snippet title()}Let’s talk{/snippet}
 	{#snippet extra()}<Phone {contact} />{/snippet}
 	{#snippet text()}<p>Tell us what is wrong, in your own words. If we don’t pick up, leave your name and number. We will call you back.</p>{/snippet}
@@ -30,25 +29,15 @@
 
 <TearStrips {contact} />
 <Section tone="ink" joined bottom={5}>
-	<ul>
-		<li>
-			<Icon name="clock" size="medium" />
-			<h2 class="strong">When we answer</h2>
-			<p>[Days and hours]<br />You can send an email at any hour.</p>
-		</li>
-		<li>
-			<Icon name="mail" size="medium" />
-			<h2 class="strong">Email</h2>
-			<p>
-				{#if contact.emailHref}<a href={contact.emailHref}>{contact.email}</a>{:else}{contact.email}{/if}<br />We write back as soon as we can.
-			</p>
-		</li>
-		<li>
-			<Icon name="pin" size="medium" />
-			<h2 class="strong">Where we work</h2>
-			<p>Brookline, Massachusetts<br />We always come to you.</p>
-		</li>
-	</ul>
+	<Steps
+		level={2}
+		even
+		items={[
+			{ icon: 'clock', title: 'When we answer', first: '[Days and hours]', text: 'You can send an email at any hour.' },
+			{ icon: 'mail', title: 'Email', first: contact.email, mail: contact.emailHref ?? undefined, text: 'We write back as soon as we can.' },
+			{ icon: 'pin', title: 'Where we work', first: 'Brookline, Massachusetts', text: 'We always come to you.' }
+		]}
+	/>
 </Section>
 
 <Section>
@@ -67,23 +56,3 @@
 	text="We have a page for families, with answers to the questions they ask us most."
 	label="Get help for your parents"
 />
-
-<style>
-	ul {
-		display: grid;
-		gap: 40px 32px;
-	}
-	li {
-		display: grid;
-		gap: 12px;
-		align-content: start;
-	}
-	a {
-		overflow-wrap: anywhere;
-	}
-	@media (min-width: 68.75em) {
-		ul {
-			grid-template-columns: 1fr auto 1fr;
-		}
-	}
-</style>

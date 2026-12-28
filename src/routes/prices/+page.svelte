@@ -30,7 +30,7 @@
 	path="/prices"
 />
 
-<Hero {contact} drawing="clock" desktop={[898, 113, 464]} start={[263, 251]}>
+<Hero drawing="clock" desktop={[898, 113, 464]} start={[263, 251]}>
 	{#snippet title()}$75 <br />an hour{/snippet}
 	{#snippet text()}<p>One hour minimum. We tell you the price before we start, and we ask you before anything changes.</p>{/snippet}
 	{#snippet actions()}

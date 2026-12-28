@@ -78,3 +78,11 @@ test('search files', async () => {
 	expect((await site.get('/robots.txt')).html).toContain('Sitemap: https://brooklinetechhelp.com/sitemap.xml');
 	expect((await site.get('/rss.xml')).html).toContain('Fire inspector scam');
 });
+
+test('each device on the home page opens and has its text in the HTML', async () => {
+	const { html } = await site.get('/');
+	expect(html.match(/<details/g)?.length).toBe(7);
+	expect(html).toContain('Move contacts and photos to a new phone');
+	expect(html.replace(/<br[^>]*>/g, '')).toContain('Think you have malware on your computer?');
+	expect(html).not.toContain('Until you can read it');
+});

@@ -1,12 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { Contact } from '$lib/site';
 	import Drawing, { type DrawingName } from './Drawing.svelte';
-	import Header from './Header.svelte';
 
 	type Box = [x: number, y: number, width: number];
 	type Props = {
-		contact: Contact;
 		tone?: 'shell' | 'ink';
 		drawing?: DrawingName;
 		/** Place of the drawing in the 1440 px and 390 px designs. */
@@ -22,7 +19,7 @@
 		actions?: Snippet;
 	};
 	let {
-		contact, tone = 'shell', drawing, desktop = [898, 150, 464], mobile = [174, 50, 198],
+		tone = 'shell', drawing, desktop = [898, 150, 464], mobile = [174, 50, 198],
 		start = [263, 240], cable = false, bottom = null, title, extra, text, actions
 	}: Props = $props();
 </script>
@@ -36,7 +33,6 @@
 		{#if drawing}<div class="drawing"><Drawing name={drawing} lazy={false} /></div>{/if}
 	</div>
 	<div class="wrap content">
-		<Header {contact} />
 		<div id="content">
 			<h1 class="display">{@render title()}</h1>
 			{@render extra?.()}
@@ -55,14 +51,16 @@
 	.hero {
 		--m: calc(min(100vw, 480px) / 390);
 		position: relative;
-		padding-block: 16px var(--space);
+		/* The header takes this much from the top of the design. */
+		--cut: 32;
+		padding-bottom: var(--space);
 	}
 	.edged {
 		padding-bottom: var(--space-ink);
 	}
 	.stage {
 		position: absolute;
-		inset: 0;
+		inset: calc(var(--cut) * -1 * var(--m)) 0 0;
 		max-width: 1440px;
 		margin-inline: auto;
 		pointer-events: none;
@@ -87,7 +85,7 @@
 		gap: clamp(2.5rem, 2.07rem + 3.81vw, 5.5rem);
 	}
 	#content {
-		margin-top: calc(var(--ms) * var(--m) - 72px - 2.5rem);
+		margin-top: calc((var(--ms) - var(--cut)) * var(--m) + 3.81vw - 0.93rem);
 		display: grid;
 		gap: inherit;
 	}
@@ -121,7 +119,7 @@
 			display: none;
 		}
 		#content {
-			margin-top: 0;
+			margin-top: 2rem;
 		}
 	}
 	@media (min-width: 37.5em) {
@@ -139,11 +137,14 @@
 	}
 	@media (min-width: 68.75em) {
 		.hero {
-			padding-top: 32px;
+			--cut: 60;
 			padding-bottom: calc(120 * var(--u));
 		}
 		.edged {
 			padding-bottom: var(--space-ink);
+		}
+		.stage {
+			top: calc(var(--cut) * -1 * var(--u));
 		}
 		.drawing {
 			right: auto;
@@ -155,7 +156,7 @@
 			gap: calc(88 * var(--u));
 		}
 		#content {
-			margin-top: calc((var(--ds) - 88) * var(--u) - 88px);
+			margin-top: calc((var(--ds) - var(--cut)) * var(--u));
 		}
 		.row {
 			display: flex;

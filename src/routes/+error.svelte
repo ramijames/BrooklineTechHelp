@@ -14,7 +14,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<Hero {contact} drawing="unplugged-plug" desktop={[898, 259, 464]} start={[263, 261]}>
+<Hero drawing="unplugged-plug" desktop={[898, 259, 464]} start={[263, 261]}>
 	{#snippet title()}
 		{#if lost}We can’t <br />find this <br />page{:else}Something <br />is wrong on <br />our side{/if}
 	{/snippet}

@@ -58,6 +58,27 @@
 		flex-wrap: wrap;
 		column-gap: 1rem;
 	}
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		padding-inline: clamp(1.25rem, 3vw, 3rem);
+		background: color-mix(in srgb, var(--shell) 80%, transparent);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		color: var(--ink);
+	}
+	/* With very large text the header has two rows, so it does not stay on the screen. */
+	@media (max-width: 19em) {
+		header {
+			position: static;
+		}
+	}
+	@media print {
+		header {
+			position: static;
+		}
+	}
 	a,
 	button {
 		display: inline-flex;
@@ -91,6 +112,7 @@
 			gap: clamp(1rem, 5.6vw - 2.8rem, 2.25rem);
 		}
 		header {
+			padding-block: 8px;
 			font-size: clamp(1.375rem, 1.944vw, 1.75rem);
 		}
 		header nav a {
@@ -113,7 +135,7 @@
 		max-width: none;
 		max-height: none;
 		border: 0;
-		padding: 16px var(--margin) 40px;
+		padding: 0 var(--margin) 40px;
 		background: var(--bg);
 		color: var(--fg);
 	}

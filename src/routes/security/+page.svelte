@@ -16,7 +16,7 @@
 	path="/security"
 />
 
-<Hero {contact} drawing="padlock" desktop={[898, 155, 464]} start={[263, 251]}>
+<Hero drawing="padlock" desktop={[898, 155, 464]} start={[263, 251]}>
 	{#snippet title()}Your <br />security <br />comes first{/snippet}
 	{#snippet text()}<p>Some callers only say that they want to help. Here is how to know that it is really us, and how we keep your private things private.</p>{/snippet}
 	{#snippet actions()}

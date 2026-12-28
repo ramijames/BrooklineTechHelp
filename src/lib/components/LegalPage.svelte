@@ -9,7 +9,7 @@
 </script>
 
 {#snippet heading()}<span class="legal">{title}</span>{/snippet}
-<Hero {contact} start={[239, 143]} title={heading}>
+<Hero start={[239, 143]} title={heading}>
 	{#snippet text()}<p>Last updated {updated}</p>{/snippet}
 </Hero>
 <Section tone="ink" top={2} bottom={5}>

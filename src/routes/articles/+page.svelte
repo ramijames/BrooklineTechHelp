@@ -14,8 +14,8 @@
 	path="/articles"
 />
 
-<Hero {contact} drawing="phone-with-magnifier" desktop={[898, 148, 464]} start={[263, 251]}>
-	{#snippet title()}Good <br />to know{/snippet}
+<Hero drawing="phone-with-magnifier" desktop={[898, 148, 464]} start={[263, 251]}>
+	{#snippet title()}What <br />you need <br />to know{/snippet}
 	{#snippet text()}<p>Short articles about scams, computers and phones. We write them in plain words.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>

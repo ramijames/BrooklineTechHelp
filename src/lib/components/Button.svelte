@@ -20,12 +20,10 @@
 		text-align: center;
 		text-decoration: none;
 	}
-	/* The text color is the page color, so the ring needs the other one. */
+	.main:hover,
 	.main:focus-visible {
-		outline-color: var(--fg);
-	}
-	.main:hover {
-		text-decoration: underline;
+		outline: 6px solid var(--fg);
+		outline-offset: 6px;
 	}
 	.second {
 		display: inline-flex;

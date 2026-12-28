@@ -6,7 +6,7 @@
 	import { FACES, ICONS, type IconName } from '$lib/icons';
 	const icons = Object.keys(ICONS) as IconName[];
 	const faces = Object.keys(FACES) as IconName[];
-	const drawings: DrawingName[] = ['mouse-and-laptop', 'mouse-waving', 'phone-with-magnifier', 'phone-with-magnifier-dark', 'two-phones', 'printer-and-router', 'clock', 'smartphone', 'padlock', 'unplugged-plug'];
+	const drawings: DrawingName[] = ['mouse-and-laptop', 'mouse-waving', 'phone-with-magnifier', 'laptop-with-bug', 'two-phones', 'printer-and-router', 'clock', 'smartphone', 'padlock', 'unplugged-plug'];
 </script>
 
 {#each ['shell', 'ink'] as const as tone, t (tone)}

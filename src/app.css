@@ -80,7 +80,7 @@ a {
 }
 
 .display {
-	font-size: min(clamp(3rem, 1.586rem + 9.905vw, 10.5rem), 17vw);
+	font-size: min(clamp(3rem, 1.586rem + 9.905vw, 10.5rem), 16vw);
 	font-weight: 800;
 	line-height: 0.92;
 	letter-spacing: -0.03em;
@@ -93,7 +93,7 @@ a {
 }
 /* The phone number and the big lists: Display on desktop, Heading on mobile. */
 .big {
-	font-size: clamp(min(2.2rem, 11vw), 0.04rem + 11.62vw, 10.5rem);
+	font-size: min(0.04rem + 11.62vw, (100vw - 2.5rem) / 7.2);
 	font-weight: 800;
 	line-height: 0.95;
 	letter-spacing: -0.03em;
@@ -110,6 +110,21 @@ a {
 	font-weight: 700;
 }
 
+/* On a computer, the biggest text follows the width of the design.
+   If the browser text is larger than usual, it does not grow out of its column. */
+@media (min-width: 68.75em) {
+	.display {
+		font-size: min(25.4px + 9.905vw, 168px);
+	}
+	.big {
+		font-size: min(0.6px + 11.62vw, 168px);
+	}
+}
+
+/* Keep the target of a link or of the Tab key below the sticky header. */
+html {
+	scroll-padding-top: 88px;
+}
 .wrap {
 	padding-inline: max(var(--margin), calc(50% - 612px));
 }
@@ -154,8 +169,20 @@ a {
 	white-space: nowrap;
 }
 
+/* Content that waits below the screen. See lib/reveal.ts. */
+@media screen {
+	.is-below:not(.strips) {
+		opacity: 0;
+	}
+}
+
 /* "Print this note" prints the note only. */
 @media print {
+	/* Content that still moves in prints in full. */
+	:is(main, footer) * {
+		opacity: 1 !important;
+		translate: none !important;
+	}
 	.ink {
 		--fg: var(--ink);
 		--bg: var(--shell);
