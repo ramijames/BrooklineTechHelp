@@ -1,7 +1,7 @@
 export type Review = { name: string; date: string; text: string };
 
 /**
- * Real reviews of Rami's work. The names are not the real names, so each page that shows a review also shows NAMES_CHANGED.
+ * Real reviews of Rami's work. The names are not the real names.
  * The words are the words of the clients. "…" marks a cut. Only spelling mistakes are corrected.
  */
 export const REVIEWS: Record<'ellen' | 'carol' | 'george' | 'walter' | 'peter', Review> = {
@@ -31,5 +31,3 @@ export const REVIEWS: Record<'ellen' | 'carol' | 'george' | 'walter' | 'peter', 
 		text: 'I was struggling with an issue with my computer and he tried his best to help me fix it and seemed to actually care about getting my computer running.'
 	}
 };
-
-export const NAMES_CHANGED = 'These reviews are real. We changed the names for privacy.';

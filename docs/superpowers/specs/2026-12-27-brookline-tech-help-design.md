@@ -125,7 +125,7 @@ line drawings. The only color is in the patterns behind the drawings. Do not add
 
 - **Section edges:** a ripped edge between shell and ink sections, 150 high on desktop and 60 on
   mobile. There are eight profiles, so that the transitions differ. Export them from Figma as SVG.
-- **Dividing lines:** a torn line, 15 high on desktop and 9 on mobile.
+- **Dividing lines:** a torn line, 15 high on desktop and 9 on mobile, at 15% opacity.
 - **Tear-off strips:** below the splash on Home, Contact and the error page. Each strip has "Call Rami to
   help" and the phone number. Some strips are torn off. The strips use CSS 3D transforms with
   the pivot at the top, and a perspective of 2400 on desktop and 1600 on mobile.
@@ -161,7 +161,7 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 ## Hours and reviews
 
 - We answer the phone Monday to Friday, 9 am to 6 pm, Eastern time.
-- The reviews are real. The names are changed. Each page with a review says so.
+- The reviews are real. The names are changed.
 
 ## Delight
 

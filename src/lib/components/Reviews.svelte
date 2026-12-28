@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NAMES_CHANGED, type Review } from '$lib/reviews';
+	import type { Review } from '$lib/reviews';
 	import Paper from './Paper.svelte';
 	/** Two or three reviews on torn paper. Use it in a dark section. */
 	let { items }: { items: Review[] } = $props();
@@ -18,7 +18,6 @@
 		</li>
 	{/each}
 </ul>
-<p>{NAMES_CHANGED}</p>
 
 <style>
 	ul,
