@@ -111,13 +111,12 @@ a {
 .strong {
 	font-weight: 700;
 }
-/* No single words on the last line. */
-h2:not(.display),
-h3 {
+/* Lines of equal length, so no single word stands on the last line. The largest headlines break in the usual way. */
+body {
 	text-wrap: balance;
 }
-p {
-	text-wrap: pretty;
+.display {
+	text-wrap: wrap;
 }
 
 /* On a computer, the biggest text follows the width of the design.
