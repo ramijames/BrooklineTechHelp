@@ -29,8 +29,7 @@
 
 <Hero
 	drawing={a.type === 'advisory' ? 'padlock' : 'phone-with-magnifier'}
-	desktop={[898, 155, 464]}
-	start={[263, 251]}
+	start={251}
 >
 	{#snippet title()}<span class="title">{a.title}</span>{/snippet}
 	{#snippet text()}<p>{longDate(a.date)}. {a.summary}</p>{/snippet}

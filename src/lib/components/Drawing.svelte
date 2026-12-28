@@ -7,7 +7,7 @@
 		'phone-with-magnifier': [464, 478, 198, 205],
 		'laptop-with-bug': [464, 478, 268, 276],
 		'two-phones': [602, 420, 344, 240],
-		'printer-and-router': [660, 363, 342, 188],
+		'printer-and-router': [600, 330, 342, 188],
 		clock: [464, 478, 198, 205],
 		smartphone: [444, 403, 198, 179],
 		padlock: [464, 464, 198, 198],

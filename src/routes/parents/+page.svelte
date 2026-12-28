@@ -30,8 +30,8 @@
 	path="/parents"
 />
 
-<Hero tone="ink" bottom={7} drawing="two-phones" desktop={[899, 427, 473]} mobile={[105, 52, 267]} start={[263, 236]}>
-	{#snippet title()}Computer help <br />for your <br />parents{/snippet}
+<Hero tone="ink" bottom={7} drawing="two-phones" width={430} mobile={[105, 52, 267]} start={236}>
+	{#snippet title()}Computer <br />help for <br />your parents{/snippet}
 	{#snippet text()}<p>You don’t always have the time to help. We visit your parents at home in Brookline.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>

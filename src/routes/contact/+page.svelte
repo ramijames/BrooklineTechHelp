@@ -18,7 +18,7 @@
 	path="/contact"
 />
 
-<Hero drawing="smartphone" desktop={[918, 76, 444]} mobile={[174, 50, 198]} start={[286, 241]}>
+<Hero drawing="smartphone" width={444} mobile={[174, 50, 198]} start={241}>
 	{#snippet title()}Let’s talk{/snippet}
 	{#snippet extra()}<Phone {contact} />{/snippet}
 	{#snippet text()}<p>Tell us what is wrong, in your own words. We listen, and we agree on a time.</p>{/snippet}

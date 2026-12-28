@@ -169,6 +169,12 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 - Prices: an example bill of $112.50 on torn paper, for one hour and 30 minutes.
 - Security: a torn sheet to keep next to the phone. "Print this note" prints only the note.
 
+First screen of a page, on desktop:
+
+- Home: the headline is 168. The cable goes around it, and the drawing sits on it.
+- All other pages: the headline is 128. The headline, the text and the buttons are on the left.
+  The drawing is on the right, and its middle is the middle of the words.
+
 Movement (proposal, not drawn in Figma):
 
 - The header stays at the top. It is see-through, with a 12 px blur.

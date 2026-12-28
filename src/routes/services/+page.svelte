@@ -17,8 +17,8 @@
 	path="/services"
 />
 
-<Hero drawing="printer-and-router" desktop={[717, 66, 660]} mobile={[30, 42, 342]} start={[406, 221]}>
-	{#snippet title()}Help with <br />your devices{/snippet}
+<Hero drawing="printer-and-router" width={600} mobile={[30, 42, 342]} start={221}>
+	{#snippet title()}Help <br />with your <br />devices{/snippet}
 	{#snippet text()}<p>We come to you, find the problem, and fix it with you. You don’t have to know what is wrong.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>

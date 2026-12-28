@@ -6,11 +6,12 @@
 	type Props = {
 		tone?: 'shell' | 'ink';
 		drawing?: DrawingName;
-		/** Place of the drawing in the 1440 px and 390 px designs. */
-		desktop?: Box;
+		/** Width of the drawing in the 1440 px design. */
+		width?: number;
+		/** Place of the drawing in the 390 px design. */
 		mobile?: Box;
-		/** Start of the headline, from the top, in the two designs. */
-		start?: [desktop: number, mobile: number];
+		/** Start of the headline, from the top, in the 390 px design. */
+		start?: number;
 		cable?: boolean;
 		bottom?: 5 | 6 | 7 | 8 | null;
 		title: Snippet;
@@ -19,14 +20,14 @@
 		actions?: Snippet;
 	};
 	let {
-		tone = 'shell', drawing, desktop = [898, 150, 464], mobile = [174, 50, 198],
-		start = [263, 240], cable = false, bottom = null, title, extra, text, actions
+		tone = 'shell', drawing, width = 464, mobile = [174, 50, 198], start = 240,
+		 cable = false, bottom = null, title, extra, text, actions
 	}: Props = $props();
 </script>
 
 <section
 	class={['hero', tone, bottom && 'edged', cable && 'cabled']}
-	style="--dx:{desktop[0]};--dy:{desktop[1]};--dw:{desktop[2]};--mx:{mobile[0]};--my:{mobile[1]};--mw:{mobile[2]};--ds:{start[0]};--ms:{start[1]}"
+	style="--dw:{width};--mx:{mobile[0]};--my:{mobile[1]};--mw:{mobile[2]};--ms:{start}"
 >
 	<div class="stage">
 		{#if cable}<div class="cable"><Drawing name="cable" lazy={false} /></div>{/if}
@@ -141,55 +142,86 @@
 		}
 	}
 	@media (min-width: 68.75em) {
-		/* On a low screen the drawing and the headline get smaller, so that the call button is on the first screen. */
+		/*
+		 * The words are on the left. The drawing is on the right, and its middle is the middle of the words.
+		 * On a low screen the drawing and the headline get smaller, so that the call button is on the first screen.
+		 */
 		.hero {
-			--cut: 84;
-			--u: calc(max(min(100vw, 1440px, (100svh - 196px) * 2.054), 820px) / 1440);
-			padding-bottom: calc(120 * var(--u));
+			--u: calc(max(min(100vw, 1440px, (100svh - 232px) * 2.7), 820px) / 1440);
+			--top: calc(88 * var(--u));
+			--end: calc(112 * var(--u));
+			padding-block: var(--top) var(--end);
 		}
 		.edged {
-			padding-bottom: var(--space-ink);
+			--end: var(--space-ink);
 		}
 		.stage {
-			top: calc(var(--cut) * -1 * var(--u));
+			inset: var(--top) max(var(--margin), 50% - 612px) var(--end);
+			max-width: none;
+			margin-inline: 0;
+			display: grid;
+			align-items: center;
+			justify-items: end;
 		}
 		.drawing {
-			right: calc((1440 - var(--dx) - var(--dw)) * var(--u));
-			top: calc(var(--dy) * var(--u));
+			position: static;
 			width: calc(var(--dw) * var(--u));
 		}
-		/* This headline is lower and has two lines. */
-		.cabled {
-			--u: calc(max(min(100vw, 1440px, (100svh - 212px) * 2.36), 820px) / 1440);
-		}
-		/* The cable goes around the headline, so the drawing starts where the text starts. */
-		.cabled .stage {
-			width: calc(1440 * var(--u));
-			margin-inline: 0;
-			left: calc(max(var(--margin), 50% - 612px) - 108 * var(--u));
-		}
 		h1 {
-			font-size: min(25.4px + 9.905vw, 168px, 176 * var(--u));
+			font-size: calc(128 * var(--u));
 		}
 		.content :global(.big) {
-			font-size: min(0.6px + 11.62vw, 168px, 176 * var(--u));
+			font-size: calc(96 * var(--u));
 		}
 		.content {
-			gap: calc(72 * var(--u));
+			gap: calc(44 * var(--u));
 		}
 		#content {
-			margin-top: calc((var(--ds) - var(--cut)) * var(--u));
+			margin-top: 0;
+			gap: calc(24 * var(--u));
 		}
 		.row {
+			gap: 2rem;
+		}
+		.text {
+			max-width: 34rem;
+		}
+		/* Home: a cable goes around a larger headline, and the drawing sits on it. */
+		.cabled {
+			--u: calc(max(min(100vw, 1440px, (100svh - 212px) * 2.36), 820px) / 1440);
+			--top: 0px;
+			--end: calc(120 * var(--u));
+		}
+		.cabled .stage {
+			display: block;
+			/* The drawing starts where the text starts. */
+			inset: calc(-84 * var(--u)) auto 0 calc(max(var(--margin), 50% - 612px) - 108 * var(--u));
+			width: calc(1440 * var(--u));
+		}
+		.cabled .drawing {
+			position: absolute;
+			right: calc(90 * var(--u));
+			top: calc(84 * var(--u));
+		}
+		.cabled h1 {
+			font-size: min(25.4px + 9.905vw, 168px, 176 * var(--u));
+		}
+		.cabled .content {
+			gap: calc(72 * var(--u));
+		}
+		.cabled #content {
+			margin-top: calc(234 * var(--u));
+		}
+		.cabled .row {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 4rem;
 		}
-		.text {
+		.cabled .text {
 			max-width: 36rem;
 		}
-		.actions {
+		.cabled .actions {
 			flex: none;
 			flex-wrap: nowrap;
 		}
