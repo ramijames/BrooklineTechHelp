@@ -1,0 +1,9 @@
+[build]
+	command = "bun run build"
+	publish = "netlify-build"
+
+[build.environment]
+	NODE_VERSION = "22"
+	PUBLIC_PHONE = "5083607982"
+	PUBLIC_EMAIL = "support@brooklinetechhelp.com"
+	PUBLIC_SITE_URL = "https://brooklinetechhelp.com"

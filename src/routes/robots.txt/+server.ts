@@ -1,4 +1,3 @@
-import { env } from '$env/dynamic/public';
-import { makeContact } from '$lib/site';
+import { getContact } from '$lib/contact.server';
 
-export const GET = () => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${makeContact(env).siteUrl}/sitemap.xml\n`);
+export const GET = () => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${getContact().siteUrl}/sitemap.xml\n`);

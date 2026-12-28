@@ -192,7 +192,7 @@ Movement (proposal, not drawn in Figma):
 
 ## Technical
 
-- One SvelteKit app with adapter-node, Svelte 5 and TypeScript, on Bun. Versions follow `marie-web`.
+- One SvelteKit app with adapter-node (adapter-netlify on Netlify), Svelte 5 and TypeScript, on Bun. Versions follow `marie-web`.
 - Not a monorepo, because there is no API. It can become one later.
 - Contact details come from `PUBLIC_PHONE`, `PUBLIC_EMAIL` and `PUBLIC_SITE_URL`.
   While a value is empty, the site shows a visible placeholder.

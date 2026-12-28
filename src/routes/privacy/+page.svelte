@@ -18,7 +18,7 @@
 		{ title: '4. What we see during a visit', text: 'While we help you, we can see things on your screen, such as photos or messages. We open only what we need, and we don’t copy it unless you ask us to.' },
 		{ title: '5. When a family member calls', text: 'If your daughter, son or another person calls for you, we talk to you before the visit. We tell them how it went only if you agree.' },
 		{ title: '6. Who else can see it', text: 'We don’t sell your information. We share it only with companies that we need for our work, such as [phone, email and payment providers], or if the law requires it.' },
-		{ title: '7. This website', text: 'This website has no contact form and no advertising cookies. The company that hosts it, [hosting provider], can keep technical records, such as an IP address, for security.' },
+		{ title: '7. This website', text: 'This website has no contact form and no advertising cookies. The company that hosts it, Netlify, can keep technical records, such as an IP address, for security.' },
 		{ title: '8. How long we keep it', text: 'We keep notes about your visits for [time]. We keep bills for as long as tax law requires.' },
 		{ title: '9. Your choices', text: 'Call us or write to us if you want to see, correct or delete your information. We answer within [number] days.' },
 		{ title: '10. Changes to this policy', text: 'If we change this policy, we put the new version and its date on this page.' }

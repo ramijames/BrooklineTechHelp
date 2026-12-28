@@ -57,6 +57,12 @@ Edit `src/lib/services.ts`:
 `bun run launch-check` lists each `[placeholder]` that still needs a fact from the owner.
 Run it after a build.
 
+## Put it on Netlify
+
+`netlify.toml` holds the build command and the public settings. Import the GitHub repository in Netlify. No other setup is necessary.
+On Netlify, the phone number, the email address and the site address come from `netlify.toml`, not from `.env`.
+After a change, deploy again. Netlify keeps each page until the next deploy.
+
 ## Look at the parts
 
 In development, `/dev/parts` shows all icons, drawings, buttons and paper edges.

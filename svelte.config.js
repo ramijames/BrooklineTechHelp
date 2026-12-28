@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-node';
+import netlify from '@sveltejs/adapter-netlify';
+import node from '@sveltejs/adapter-node';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -7,7 +8,8 @@ const config = {
 		runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 	},
 	kit: {
-		adapter: adapter({ out: 'build' }),
+		// Netlify sets NETLIFY during its build. Everywhere else, the build is a Node server for "bun run start" and the tests.
+		adapter: process.env.NETLIFY ? netlify() : node({ out: 'build' }),
 		// Inline small CSS chunks, so the first paint needs no extra request.
 		inlineStyleThreshold: 20480
 	}

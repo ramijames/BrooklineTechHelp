@@ -1,4 +1,7 @@
-import { env } from '$env/dynamic/public';
-import { makeContact } from '$lib/site';
+import { getContact } from '$lib/contact.server';
 
-export const load = () => ({ contact: makeContact(env) });
+export const load = ({ setHeaders }) => {
+	// Netlify keeps each page until the next deploy, so visitors do not wait for the server.
+	setHeaders({ 'netlify-cdn-cache-control': 'public, durable, max-age=31536000' });
+	return { contact: getContact() };
+};
