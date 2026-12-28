@@ -123,7 +123,7 @@
 		}
 		header {
 			padding-block: 8px;
-			font-size: clamp(1.375rem, 1.944vw, 1.75rem);
+			font-size: 1.375rem;
 		}
 		header nav a {
 			text-decoration: none;

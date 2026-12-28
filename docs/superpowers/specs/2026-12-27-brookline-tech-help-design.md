@@ -97,8 +97,8 @@ line drawings. The only color is in the patterns behind the drawings. Do not add
 |-------------|-----------|---------|--------|
 | Display     | ExtraBold | 168     | 64     |
 | Heading     | ExtraBold | 64      | 46     |
-| Body        | Regular   | 28      | 22     |
-| Body strong | Bold      | 28      | 22     |
+| Body        | Regular   | 22      | 20     |
+| Body strong | Bold      | 22      | 20     |
 
 - Font: Atkinson Hyperlegible Next for all text. It is made for people with low vision.
 - Colors: ink `#4A4841` and shell `#FFF9E6` for all text, backgrounds, buttons, paper and drawings.
@@ -179,7 +179,7 @@ Movement (proposal, not drawn in Figma):
 
 ## Accessibility
 
-- Body text is 22 px or more. All text is ink on shell or shell on ink (8.7:1).
+- Body text is 20 px or more. All text is ink on shell or shell on ink (8.7:1).
 - Drawings, patterns, torn edges and cables are decoration. Screen readers skip them.
 - Only one tear-off strip is a link for the keyboard and for screen readers. The rest repeat it.
 - Tap targets are 56 px high or more. The phone number is a `tel:` link and is always visible as text.

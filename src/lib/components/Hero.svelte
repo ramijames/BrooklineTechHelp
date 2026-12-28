@@ -187,7 +187,7 @@
 			gap: 4rem;
 		}
 		.text {
-			max-width: 45rem;
+			max-width: 36rem;
 		}
 		.actions {
 			flex: none;
