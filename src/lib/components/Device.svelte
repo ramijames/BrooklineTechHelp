@@ -47,7 +47,7 @@
 
 <details bind:this={details} ontoggle={follow}>
 	<summary onclick={toggle}>
-		<h2 class="big">{title}</h2>
+		<h2 class="heading">{title}</h2>
 		<span class="picture" bind:this={picture}><Icon name={icon} size="device" /></span>
 		<span class={['plus', (phase === 'opening' || phase === 'open') && 'minus']} aria-hidden="true"></span>
 	</summary>
@@ -76,10 +76,18 @@
 	h2 {
 		margin-right: auto;
 	}
-	summary:hover h2 {
-		text-decoration: underline;
-		text-decoration-thickness: 0.05em;
-		text-underline-offset: 0.1em;
+	/* The row in use is in full color. The others are lighter. */
+	summary {
+		opacity: 0.8;
+	}
+	details[open] > summary,
+	summary:focus-visible {
+		opacity: 1;
+	}
+	@media (hover: hover) {
+		summary:hover {
+			opacity: 1;
+		}
 	}
 	.picture {
 		flex: none;
@@ -90,6 +98,11 @@
 		flex: none;
 		width: var(--size);
 		height: var(--size);
+	}
+	@media print {
+		summary {
+			opacity: 1;
+		}
 	}
 	.plus::before,
 	.plus::after {
@@ -121,6 +134,10 @@
 		display: flex;
 		gap: 12px;
 	}
+	/* The middle of the check is the middle of the first line. */
+	li :global(.icon) {
+		margin-top: calc((1.4em - var(--size)) / 2);
+	}
 	@media (max-width: 359px) {
 		.picture :global(.icon) {
 			--size: 44px;
@@ -132,6 +149,9 @@
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
+		summary {
+			transition: opacity 0.18s ease-out;
+		}
 		.plus::after {
 			transition: rotate 0.35s ease-out;
 		}

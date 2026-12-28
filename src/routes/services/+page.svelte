@@ -33,7 +33,7 @@
 				<TornLine />
 				<div class="service">
 					<div class="name">
-						<h2 class="big">{s.title}</h2>
+						<h2 class="heading">{s.title}</h2>
 						<Icon name={s.icon} size="device" />
 					</div>
 					<div class="details">
@@ -61,6 +61,7 @@
 	}
 	.name {
 		display: flex;
+		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
 	}
@@ -75,6 +76,10 @@
 	.details li {
 		display: flex;
 		gap: 12px;
+	}
+	/* The middle of the check is the middle of the first line. */
+	.details li :global(.icon) {
+		margin-top: calc((1.4em - var(--size)) / 2);
 	}
 	.also {
 		max-width: 7em;

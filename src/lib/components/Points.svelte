@@ -28,4 +28,8 @@
 		align-items: start;
 		padding-block: clamp(12px, 11px + 0.4vw, 16px);
 	}
+	/* The middle of the icon is the middle of the first line. */
+	.row :global(.icon) {
+		margin-top: calc((1.4em - var(--size)) / 2);
+	}
 </style>

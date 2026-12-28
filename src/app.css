@@ -93,7 +93,7 @@ a {
 	line-height: 1.05;
 	letter-spacing: -0.025em;
 }
-/* The phone number and the big lists: Display on desktop, Heading on mobile. */
+/* The phone number: Display on desktop, Heading on mobile. */
 .big {
 	font-size: min(0.04rem + 11.62vw, (100vw - 2.5rem) / 7.2);
 	font-weight: 800;
