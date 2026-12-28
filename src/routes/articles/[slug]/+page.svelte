@@ -35,8 +35,13 @@
 	{#snippet title()}<span class="title">{a.title}</span>{/snippet}
 	{#snippet text()}<p>{longDate(a.date)}. {a.summary}</p>{/snippet}
 	{#snippet actions()}
-		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
-		<Button href={contact.emailHref} kind="second">Send an email</Button>
+		{#if a.todo}
+			<Button href="#what-to-do">See what to do</Button>
+			<Button href={contact.phoneHref} kind="second">Call {contact.phone}</Button>
+		{:else}
+			<Button href={contact.phoneHref}>Call {contact.phone}</Button>
+			<Button href={contact.emailHref} kind="second">Send an email</Button>
+		{/if}
 	{/snippet}
 </Hero>
 
@@ -54,6 +59,7 @@
 	</Section>
 {/if}
 {#if a.todo}
+	<div id="what-to-do"></div>
 	<PrintNote {contact} title="What to do" text={a.todo.text} noteTitle={a.todo.noteTitle} steps={a.todo.steps} ask="Questions? Call {NAME}" />
 {/if}
 {#if a.html}
@@ -67,7 +73,7 @@
 		<h2 class="heading">Where this comes from</h2>
 		<div class="narrow">
 			<p>We wrote this article from a public announcement by {a.source.name}.</p>
-			<p><a href={a.source.url}>Read the announcement</a></p>
+			<p><a class="link" href={a.source.url}>Read the announcement</a></p>
 			{#if a.type === 'advisory'}<p>We are not part of the police or the fire department.</p>{/if}
 		</div>
 	</Section>

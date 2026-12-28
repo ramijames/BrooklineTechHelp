@@ -32,7 +32,8 @@
 
 <Hero drawing="clock" desktop={[898, 113, 464]} start={[263, 251]}>
 	{#snippet title()}$75 <br />an hour{/snippet}
-	{#snippet text()}<p>One hour minimum. We tell you the price before we start, and we ask you before anything changes.</p>{/snippet}
+	{#snippet text()}<p>One hour minimum. We tell you the price before we start, and we ask you before anything changes.</p>
+		<p class="strong">If we can’t fix it, you pay for the first hour only.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
 		<Button href="/services" kind="second">See what we do</Button>
@@ -113,16 +114,20 @@
 	}
 	.price {
 		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
 		gap: 12px 32px;
 		padding-block: 24px 32px;
+	}
+	/* A small screen, or very large text. */
+	@media (max-width: 21em) {
+		.price {
+			grid-template-columns: 1fr;
+		}
 	}
 	@media (min-width: 68.75em) {
 		h2.display {
 			max-width: 6.5em;
-		}
-		.price {
-			grid-template-columns: 1fr auto;
-			align-items: center;
 		}
 	}
 </style>

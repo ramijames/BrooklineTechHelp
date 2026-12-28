@@ -14,7 +14,7 @@
 	import TearStrips from '$lib/components/TearStrips.svelte';
 	import TornLine from '$lib/components/TornLine.svelte';
 	import type { IconName } from '$lib/icons';
-	import { DEVICES } from '$lib/services';
+	import { SERVICES } from '$lib/services';
 	import { NAME } from '$lib/site';
 
 	let { data } = $props();
@@ -53,7 +53,7 @@
 		<p class="strong">Have annoying tech? We can help.</p>
 	{/snippet}
 	{#snippet actions()}
-		<Button href={contact.phoneHref}>Call us now</Button>
+		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
 		<Button href={contact.emailHref} kind="second">Send an email</Button>
 	{/snippet}
 </Hero>
@@ -71,12 +71,12 @@
 </Section>
 
 <Section>
-	<p>If it has a screen, a plug or a password, you can ask us about it. Choose one to see how we help.</p>
+	<p class="narrow">If it has a screen, a plug or a password, you can ask us about it. Choose one to see how we help.</p>
 	<ul>
-		{#each DEVICES as d (d.title)}
+		{#each SERVICES as d (d.title)}
 			<li>
 				<TornLine />
-				<Device {...d} />
+				<Device title={d.title} icon={d.icon} text={d.text} points={d.points} />
 			</li>
 		{/each}
 		<li aria-hidden="true"><TornLine /></li>
@@ -89,7 +89,7 @@
 		<h2 class="display">Think you have <br class="wide" />malware on <br class="wide" />your computer?</h2>
 		<div class="drawing"><Drawing name="laptop-with-bug" /></div>
 		<div class="advice">
-			<p>Pop-ups, a new search page, or a computer that is suddenly slow can be signs. Don’t call a number in a pop-up. We come to you, check the computer, and remove what does not belong there.</p>
+			<p>Pop-ups, a new search page, or a computer that is suddenly slow can be signs of a virus. Don’t call a number in a pop-up. We come to you, check the computer, and remove what does not belong there.</p>
 			<Button href={contact.phoneHref}>Call {contact.phone}</Button>
 		</div>
 	</div>

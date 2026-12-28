@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { SERVICES } from '../src/lib/services';
 import { startSite } from './server';
 
 let site: Awaited<ReturnType<typeof startSite>>;
@@ -32,7 +33,7 @@ test('no broken links when the contact details are not set', async () => {
 
 const pages: [string, string, string[]][] = [
 	['/', 'Computer help in your home', ['$75 an hour', 'Fully insured', 'Happy to help!', 'Have annoying tech? We can help.']],
-	['/services', 'Help with every device', ['Phones and tablets', 'Fax machines']],
+	['/services', 'Help with your devices', ['Tablets', 'Even fax', 'Online forms']],
 	['/prices', '$75 an hour', ['$37.50', '$112.50', 'You pay for the first hour only.', 'By card, check or cash.']],
 	['/contact', 'Let’s talk', ['Brookline, Massachusetts', 'mailto:support@brooklinetechhelp.com']],
 	['/parents', 'Computer help for your parents', ['And my screen looks different today.', 'Yes! Talk to you at 7.', 'What families ask us']],
@@ -65,6 +66,8 @@ test('articles list and advisory', async () => {
 	expect(html).toContain('We are not part of the police or the fire department.');
 	expect(html).toContain('mspnews.org/post/psa-impersonation');
 	expect(html).toContain('December 17, 2026');
+	expect(html).toContain('Hang up.');
+	expect(html).not.toContain('Ask for ID.');
 });
 test('an unknown address gives the friendly page', async () => {
 	for (const p of ['/articles/nothing', '/nothing', '/dev/parts']) {
@@ -85,4 +88,6 @@ test('each device on the home page opens and has its text in the HTML', async ()
 	expect(html).toContain('Move contacts and photos to a new phone');
 	expect(html.replace(/<br[^>]*>/g, '')).toContain('Think you have malware on your computer?');
 	expect(html).not.toContain('Until you can read it');
+	const services = (await site.get('/services')).html;
+	for (const s of SERVICES) for (const page of [html, services]) expect(page).toContain(`>${s.title}</h2>`);
 });

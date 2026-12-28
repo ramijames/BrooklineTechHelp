@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { IconName } from '$lib/icons';
 	import Icon from './Icon.svelte';
-	/** Three columns: icon, strong title and text. */
-	let { items }: { items: { icon: IconName; title: string; text: string }[] } = $props();
+	/** Three columns, or two: icon, strong title and text. */
+	let { items, two = false }: { items: { icon: IconName; title: string; text: string }[]; two?: boolean } = $props();
 </script>
 
-<ul>
+<ul class={[two && 'pair']}>
 	{#each items as item (item.title)}
 		<li>
 			<Icon name={item.icon} size="medium" />
@@ -34,6 +34,9 @@
 		ul {
 			grid-template-columns: repeat(3, 1fr);
 			row-gap: 64px;
+		}
+		.pair {
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>

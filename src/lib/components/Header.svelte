@@ -17,7 +17,7 @@
 	};
 	const menu = [
 		{ href: '/', label: 'Home' },
-		...NAV.map((n) => (n.href === '/parents' ? { ...n, label: 'Get help for your parents' } : n))
+		...NAV
 	];
 </script>
 
@@ -28,6 +28,9 @@
 			<a {href} aria-current={current(href)}>{label}</a>
 		{/each}
 	</nav>
+	{#if contact.phoneHref}
+		<a class="call strong" href={contact.phoneHref} aria-label="Call {contact.phone}">Call<span>&nbsp;{contact.phone}</span></a>
+	{/if}
 	<a class="menu strong" href="#footer" onclick={open}>Menu</a>
 </header>
 
@@ -69,9 +72,24 @@
 		backdrop-filter: blur(12px);
 		color: var(--ink);
 	}
+	header {
+		flex-wrap: nowrap;
+		align-items: center;
+	}
+	header .brand {
+		margin-right: auto;
+		line-height: 1.1;
+	}
+	.call {
+		white-space: nowrap;
+	}
+	.call span {
+		display: none;
+	}
 	/* With very large text the header has two rows, so it does not stay on the screen. */
 	@media (max-width: 19em) {
 		header {
+			flex-wrap: wrap;
 			position: static;
 		}
 	}
@@ -93,6 +111,7 @@
 		display: none;
 	}
 	.menu,
+	.call,
 	button {
 		text-decoration: underline;
 		text-underline-offset: 0.18em;
@@ -126,6 +145,15 @@
 		}
 		.menu {
 			display: none;
+		}
+		.call {
+			margin-left: clamp(0rem, 5.6vw - 3.8rem, 1rem);
+		}
+	}
+	/* The number shows if the header has space for it. */
+	@media (min-width: 80em) {
+		.call span {
+			display: inline;
 		}
 	}
 	dialog {

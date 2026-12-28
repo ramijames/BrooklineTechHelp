@@ -49,9 +49,8 @@ Write the text here.
 
 Edit `src/lib/services.ts`:
 
-- `SERVICES` is the list on the Services page.
-- `DEVICES` is the list on the home page. Its rows open and show a text and three points.
-- If a device is also a service, use `...from('slug')`. Then the text is in one place only.
+- `SERVICES` is the list of devices. The home page and the Services page both show it.
+- `ALSO` is the list "We can also help you with" on the Services page.
 
 ## Before launch
 

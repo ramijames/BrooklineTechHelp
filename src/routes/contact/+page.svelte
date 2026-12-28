@@ -20,7 +20,7 @@
 <Hero drawing="smartphone" desktop={[918, 76, 444]} mobile={[174, 50, 198]} start={[286, 241]}>
 	{#snippet title()}Let’s talk{/snippet}
 	{#snippet extra()}<Phone {contact} />{/snippet}
-	{#snippet text()}<p>Tell us what is wrong, in your own words. If we don’t pick up, leave your name and number. We will call you back.</p>{/snippet}
+	{#snippet text()}<p>Tell us what is wrong, in your own words. We listen, and we agree on a time.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call us now</Button>
 		<Button href={contact.emailHref} kind="second">Send an email</Button>
@@ -33,8 +33,8 @@
 		level={2}
 		even
 		items={[
-			{ icon: 'clock', title: 'When we answer', first: '[Days and hours]', text: 'You can send an email at any hour.' },
-			{ icon: 'mail', title: 'Email', ...(contact.emailHref ? { mail: { address: contact.email, href: contact.emailHref } } : { first: contact.email }), text: 'We write back as soon as we can.' },
+			{ icon: 'call', title: 'If we don’t pick up', text: 'Leave your name and number. We will call you back.' },
+			{ icon: 'mail', title: 'Email', ...(contact.emailHref ? { mail: { address: contact.email, href: contact.emailHref } } : { first: contact.email }), text: 'You can write at any hour. We write back as soon as we can.' },
 			{ icon: 'pin', title: 'Where we work', first: 'Brookline, Massachusetts', text: 'We always come to you.' }
 		]}
 	/>
@@ -46,7 +46,7 @@
 		items={[
 			{ icon: 'chat', title: 'We listen', text: 'Tell us which device it is, and what you see. We don’t use difficult words.' },
 			{ icon: 'cal', title: 'We agree on a time', text: 'You choose a day that suits you, and we tell you the price. You can cancel for free.' },
-			{ icon: 'home', title: 'We come to your door', text: 'You know the name of the person who visits you before they arrive.' }
+			{ icon: 'home', title: 'We come to your door', text: 'Rami comes at the time that you chose.' }
 		]}
 	/>
 </Section>
@@ -54,5 +54,5 @@
 <Families
 	title="Do you call for your mom or dad?"
 	text="We have a page for families, with answers to the questions they ask us most."
-	label="Get help for your parents"
+	label="Help for families"
 />

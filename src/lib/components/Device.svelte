@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import type { IconName } from '$lib/icons';
 	import { EASE, lessMotion, rise } from '$lib/motion';
 	import Icon from './Icon.svelte';
@@ -32,6 +33,11 @@
 		more.querySelectorAll('.part').forEach((el, i) => rise(el, { from: 16, duration: 400, delay: 80 + i * 70 }));
 		picture.animate([{ rotate: '0deg' }, { rotate: '-9deg' }, { rotate: '7deg' }, { rotate: '-3deg' }, { rotate: '0deg' }], { duration: 600, easing: 'ease-in-out' });
 	}
+
+	// A visitor can open the row before the script runs.
+	$effect(() => {
+		if (details.open) untrack(follow);
+	});
 
 	// The browser can also change the row, for example when a search on the page finds its text.
 	function follow() {

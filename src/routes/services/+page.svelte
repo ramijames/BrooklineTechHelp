@@ -18,7 +18,7 @@
 />
 
 <Hero drawing="printer-and-router" desktop={[717, 66, 660]} mobile={[30, 42, 342]} start={[406, 221]}>
-	{#snippet title()}Help with <br />every device{/snippet}
+	{#snippet title()}Help with <br />your devices{/snippet}
 	{#snippet text()}<p>We come to you, find the problem, and fix it with you. You don’t have to know what is wrong.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
@@ -50,7 +50,7 @@
 
 <Section tone="ink" top={1} bottom={5}>
 	<h2 class="display also">We can also help you with</h2>
-	<Grid items={ALSO} />
+	<Grid items={ALSO} two />
 </Section>
 
 <style>

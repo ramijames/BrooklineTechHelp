@@ -30,6 +30,8 @@
 
 <style>
 	.mail {
+		display: inline-block;
+		padding-block: 0.6em;
 		overflow-wrap: anywhere;
 	}
 	.row {

@@ -9,14 +9,14 @@
 </script>
 
 <Seo
-	title="Articles about scams, computers and phones"
-	description="Short articles about scams, computers and phones, in plain words, from Brookline Tech Help."
+	title="Articles about scams"
+	description="Short articles about scams, in plain words, from Brookline Tech Help. Learn the signs, and what to do."
 	path="/articles"
 />
 
 <Hero drawing="phone-with-magnifier" desktop={[898, 148, 464]} start={[263, 251]}>
 	{#snippet title()}What <br />you need <br />to know{/snippet}
-	{#snippet text()}<p>Short articles about scams, computers and phones. We write them in plain words.</p>{/snippet}
+	{#snippet text()}<p>Short articles about scams. We write them in plain words.</p>{/snippet}
 	{#snippet actions()}
 		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
 		<Button href={contact.emailHref} kind="second">Send an email</Button>

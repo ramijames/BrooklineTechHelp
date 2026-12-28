@@ -111,6 +111,14 @@ a {
 .strong {
 	font-weight: 700;
 }
+/* No single words on the last line. */
+h2,
+h3 {
+	text-wrap: balance;
+}
+p {
+	text-wrap: pretty;
+}
 
 /* On a computer, the biggest text follows the width of the design.
    If the browser text is larger than usual, it does not grow out of its column. */

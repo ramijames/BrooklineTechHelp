@@ -25,7 +25,7 @@
 </script>
 
 <section
-	class={['hero', tone, bottom && 'edged']}
+	class={['hero', tone, bottom && 'edged', cable && 'cabled']}
 	style="--dx:{desktop[0]};--dy:{desktop[1]};--dw:{desktop[2]};--mx:{mobile[0]};--my:{mobile[1]};--mw:{mobile[2]};--ds:{start[0]};--ms:{start[1]}"
 >
 	<div class="stage">
@@ -122,6 +122,11 @@
 			margin-top: 2rem;
 		}
 	}
+	@media (max-width: 68.74em) and (max-height: 700px) {
+		.row {
+			gap: 1rem;
+		}
+	}
 	@media (min-width: 37.5em) {
 		.actions {
 			display: flex;
@@ -136,8 +141,10 @@
 		}
 	}
 	@media (min-width: 68.75em) {
+		/* On a low screen the drawing and the headline get smaller, so that the call button is on the first screen. */
 		.hero {
-			--cut: 60;
+			--cut: 84;
+			--u: calc(max(min(100vw, 1440px, (100svh - 196px) * 2.054), 820px) / 1440);
 			padding-bottom: calc(120 * var(--u));
 		}
 		.edged {
@@ -147,13 +154,24 @@
 			top: calc(var(--cut) * -1 * var(--u));
 		}
 		.drawing {
-			right: auto;
-			left: calc(var(--dx) * var(--u));
+			right: calc((1440 - var(--dx) - var(--dw)) * var(--u));
 			top: calc(var(--dy) * var(--u));
 			width: calc(var(--dw) * var(--u));
 		}
+		/* The cable goes around the headline, so the drawing starts where the text starts. */
+		.cabled .stage {
+			width: calc(1440 * var(--u));
+			margin-inline: 0;
+			left: calc(max(var(--margin), 50% - 612px) - 108 * var(--u));
+		}
+		h1 {
+			font-size: min(25.4px + 9.905vw, 168px, 176 * var(--u));
+		}
+		.content :global(.big) {
+			font-size: min(0.6px + 11.62vw, 168px, 176 * var(--u));
+		}
 		.content {
-			gap: calc(88 * var(--u));
+			gap: calc(72 * var(--u));
 		}
 		#content {
 			margin-top: calc((var(--ds) - var(--cut)) * var(--u));

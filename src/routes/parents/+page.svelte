@@ -17,7 +17,7 @@
 		{ icon: 'price', text: '$75 an hour' },
 		{ icon: 'cal', text: 'Free to cancel' },
 		{ icon: 'shield', text: 'Fully insured' },
-		{ icon: 'card', text: 'Easy payment' },
+		{ icon: 'card', text: 'You can pay' },
 		{ icon: 'call', text: 'Join by phone' }
 	];
 </script>
@@ -93,14 +93,15 @@
 	<p class="narrow">One visit can cover more than one thing. Write a list with your parent, and we go through it together.</p>
 	<Steps
 		items={[
-			{ icon: 'wrench', title: 'Fix what is broken' },
 			{ icon: 'video', title: 'Set up video calls', text: 'So your parents can see you and the grandchildren. We set it up, and we practice a call with them until it feels easy.' },
-			{ icon: 'shield', title: 'Check for scams' },
-			{ icon: 'text', title: 'Make the text bigger' },
-			{ icon: 'box', title: 'Set up new devices' }
+			{ icon: 'shield', title: 'Check for scams', text: 'We look at strange emails and calls with them, and we tell them what is safe.' },
+			{ icon: 'text', title: 'Make the text bigger', text: 'On the computer, the phone and the tablet.' }
 		]}
 	/>
-	<div><Button href={contact.phoneHref}>Call {contact.phone}</Button></div>
+	<div class="more">
+		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
+		<a class="link" href="/services">See all services</a>
+	</div>
 </Section>
 
 <Section>
@@ -146,6 +147,11 @@
 		gap: 12px;
 		line-height: 1.2;
 		white-space: nowrap;
+	}
+	.more {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2.5rem;
 	}
 	.who {
 		display: grid;

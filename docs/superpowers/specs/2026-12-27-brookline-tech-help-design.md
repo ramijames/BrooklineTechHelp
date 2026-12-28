@@ -166,7 +166,8 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 
 Movement (proposal, not drawn in Figma):
 
-- The header stays at the top. It is see-through, with a 12 px blur.
+- The header stays at the top. It is see-through, with a 12 px blur. It has a call link on every page.
+- On a low screen, the drawing and the headline get smaller. The call button stays on the first screen.
 - Content below the screen moves in when the visitor scrolls to it. The top of each page shows at once.
 - The device rows on Home open and close with a short movement.
 - The tear-off strips move a little when the pointer goes over them.

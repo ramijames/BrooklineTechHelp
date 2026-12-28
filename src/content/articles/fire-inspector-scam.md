@@ -37,10 +37,10 @@ real:
       title: They never ask for photos by text
       text: Not of your fire extinguisher, and not of anything else.
 todo:
-  text: Call your fire department or the State Fire Marshal, and ask if the visit is real. Tell the police quickly, above all if you lost money.
+  text: Hang up first. Then call the Brookline Fire Department at (617) 730-2272, and ask if the visit is real. If you lost money, call the Brookline Police at (617) 730-2222. In an emergency, call 911.
   noteTitle: If someone calls about a fire inspection
   steps:
-    - Ask for ID.
-    - Call the fire station.
-    - Tell the police.
+    - Hang up.
+    - Don’t pay.
+    - Call the fire station. (617) 730-2272
 ---
