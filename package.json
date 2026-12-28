@@ -9,7 +9,8 @@
     "start": "PORT=4275 bun --env-file-if-exists=.env build/index.js",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "test": "bun test"
+    "test": "bun test",
+    "launch-check": "bun scripts/launch-check.ts"
   },
   "dependencies": {
     "marked": "^18.4.4",

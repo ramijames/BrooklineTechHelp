@@ -30,6 +30,8 @@
 	@media (max-width: 1099px) {
 		.paper {
 			justify-self: start;
+			width: calc(100% - 20px);
+			margin-left: 4px;
 		}
 	}
 </style>

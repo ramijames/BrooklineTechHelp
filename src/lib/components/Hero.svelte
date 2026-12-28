@@ -89,7 +89,7 @@
 	#content {
 		margin-top: calc(var(--ms) * var(--m) - 24px - 2.2rem - 2.5rem);
 		display: grid;
-		gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+		gap: inherit;
 	}
 	.row,
 	.actions {
@@ -109,8 +109,8 @@
 		width: 100%;
 		height: var(--edge);
 	}
-	/* The mobile cable fits phones only. Tablets show no cable. */
-	@media (min-width: 440px) and (max-width: 1099px) {
+	/* The mobile cable fits the usual phone widths only. */
+	@media (max-width: 359px), (min-width: 440px) and (max-width: 1099px) {
 		.cable {
 			display: none;
 		}

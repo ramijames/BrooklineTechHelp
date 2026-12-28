@@ -86,7 +86,6 @@ a {
 	font-weight: 800;
 	line-height: 1.05;
 	letter-spacing: -0.025em;
-	text-wrap: balance;
 }
 /* The phone number and the big lists: Display on desktop, Heading on mobile. */
 .big {
@@ -111,6 +110,9 @@ a {
 .stack {
 	display: grid;
 	gap: var(--gap);
+}
+.stack > .heading + p {
+	margin-top: calc(1.25rem - var(--gap));
 }
 .narrow {
 	max-width: 56.25rem;
@@ -147,6 +149,14 @@ a {
 
 /* "Print this note" prints the note only. */
 @media print {
+	.ink {
+		--fg: var(--ink);
+		--bg: var(--shell);
+	}
+	img.edge,
+	.strips {
+		display: none !important;
+	}
 	body.print-note :not(.note, .note *, :has(.note)) {
 		display: none !important;
 	}

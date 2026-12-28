@@ -9,7 +9,7 @@
 		'two-phones': [602, 420, 344, 240],
 		'printer-and-router': [660, 363, 342, 188],
 		clock: [464, 478, 198, 205],
-		smartphone: [428, 403, 190, 179],
+		smartphone: [444, 403, 198, 179],
 		padlock: [464, 464, 198, 198],
 		'unplugged-plug': [464, 478, 198, 205]
 	} as const;

@@ -39,7 +39,7 @@
 	}
 	@media (min-width: 1100px) {
 		.row {
-			grid-template-columns: 96px 1.2fr 1fr;
+			grid-template-columns: 96px 580fr 452fr;
 			column-gap: 48px;
 			padding-block: 32px;
 		}

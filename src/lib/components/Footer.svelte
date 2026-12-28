@@ -62,6 +62,11 @@
 	.links a:hover {
 		text-decoration: underline;
 	}
+	@media (max-width: 359px) {
+		.mouse {
+			width: 84px;
+		}
+	}
 	@media (min-width: 600px) {
 		.actions {
 			display: flex;
@@ -75,6 +80,12 @@
 			gap: 0.5rem 2.25rem;
 		}
 		.links a:first-child {
+			flex-basis: 100%;
+		}
+	}
+	@media (min-width: 1100px) {
+		.links a:first-child {
+			flex-basis: auto;
 			margin-right: auto;
 		}
 	}

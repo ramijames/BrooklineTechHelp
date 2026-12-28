@@ -21,6 +21,7 @@
 		display: grid;
 		gap: 8px 64px;
 		padding-block: 24px 28px;
+		overflow-wrap: anywhere;
 	}
 	@media (min-width: 1100px) {
 		.row {
