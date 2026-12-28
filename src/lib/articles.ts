@@ -79,7 +79,3 @@ export function groupArticles(list: Article[]) {
 		articles: list.filter((a) => a.type === type.id).sort((a, b) => b.date.localeCompare(a.date))
 	})).filter((g) => g.articles.length > 0);
 }
-
-/** 2026-12-17 becomes December 17, 2026. */
-export const longDate = (date: string) =>
-	new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
