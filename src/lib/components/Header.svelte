@@ -1,0 +1,132 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import { NAME, NAV, type Contact } from '$lib/site';
+	import Button from './Button.svelte';
+	import TornLine from './TornLine.svelte';
+
+	let { contact }: { contact: Contact } = $props();
+	let dialog: HTMLDialogElement;
+
+	const current = (href: string) =>
+		page.url.pathname === href ? ('page' as const) : page.url.pathname.startsWith(`${href}/`) ? ('true' as const) : undefined;
+
+	// Without JavaScript, the link goes to the menu in the footer.
+	const open = (e: MouseEvent) => {
+		e.preventDefault();
+		dialog.showModal();
+	};
+	const menu = [
+		{ href: '/', label: 'Home' },
+		...NAV.map((n) => (n.href === '/parents' ? { ...n, label: 'Get help for your parents' } : n))
+	];
+</script>
+
+<header>
+	<a class="brand strong" href="/">{NAME}</a>
+	<nav aria-label="Main">
+		{#each NAV as { href, label } (href)}
+			<a {href} aria-current={current(href)}>{label}</a>
+		{/each}
+	</nav>
+	<a class="menu strong" href="#footer" onclick={open}>Menu</a>
+</header>
+
+<dialog bind:this={dialog} aria-label="Menu">
+	<div class="bar">
+		<a class="brand strong" href="/" onclick={() => dialog.close()}>{NAME}</a>
+		<button class="strong" type="button" onclick={() => dialog.close()}>Close</button>
+	</div>
+	<nav aria-label="Menu">
+		<TornLine />
+		{#each menu as { href, label } (href)}
+			<a class="heading" {href} aria-current={current(href)} onclick={() => dialog.close()}>{label}</a>
+			<TornLine />
+		{/each}
+	</nav>
+	<div class="actions">
+		<Button href={contact.phoneHref}>Call {contact.phone}</Button>
+		<Button href={contact.emailHref} kind="second">Send an email</Button>
+	</div>
+</dialog>
+
+<style>
+	header,
+	.bar {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.brand {
+		text-decoration: none;
+		padding-block: 0.25rem;
+	}
+	header nav {
+		display: none;
+	}
+	.menu,
+	button {
+		padding: 0.25rem 0;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		text-decoration-thickness: 0.08em;
+	}
+	button {
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	@media (min-width: 1100px) {
+		header nav {
+			display: flex;
+			gap: clamp(1rem, 5.6vw - 2.8rem, 2.25rem);
+		}
+		header {
+			font-size: clamp(1.375rem, 1.944vw, 1.75rem);
+		}
+		header nav a {
+			text-decoration: none;
+			padding-block: 0.25rem;
+		}
+		header nav a:hover,
+		header nav a[aria-current] {
+			text-decoration: underline;
+			text-decoration-thickness: 0.1em;
+		}
+		.menu {
+			display: none;
+		}
+	}
+	dialog {
+		--fg: var(--ink);
+		--bg: var(--shell);
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		border: 0;
+		padding: 24px var(--margin) 40px;
+		background: var(--bg);
+		color: var(--fg);
+	}
+	dialog nav {
+		margin-block: 1.5rem 1.25rem;
+	}
+	dialog nav a {
+		display: block;
+		padding-block: 0.3em;
+		text-decoration: none;
+	}
+	dialog nav a[aria-current] {
+		text-decoration: underline;
+		text-decoration-thickness: 0.08em;
+	}
+	.actions {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+	}
+</style>
