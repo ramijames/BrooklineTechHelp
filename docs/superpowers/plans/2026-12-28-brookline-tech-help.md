@@ -19,7 +19,7 @@
 - The company says "we". Only "Happy to help!", "In good hands" and the tear-off strips name Rami.
 - Font: Atkinson Hyperlegible Next, self-hosted. Four text styles only: Display, Heading, Body, Body strong.
 - Sizes, desktop at 1440 and mobile at 390: Display 168/64, Heading 64/46, Body 28/22. Side margin 108/24.
-- Black `#000000`, shell `#FFF9E6` (never pure white) and five pattern colors: `#BFA66B`, `#46557A`, `#9DB08A`, `#7FA3C0`, `#E3B796`.
+- Ink `#4A4841` and shell `#FFF9E6` (never pure black or pure white) and five pattern colors: `#BFA66B`, `#46557A`, `#9DB08A`, `#7FA3C0`, `#E3B796`.
 - Line widths: 6 (desktop) and 4 (mobile) for drawings and large icons, 3 and 2.5 for small icons.
 - The desktop layout starts at 1100 px. Text sizes are fluid between the two design widths.
 - No eyebrows, no boxes inside boxes, no circles behind icons.
@@ -199,7 +199,7 @@ test('the fire inspector advisory is complete', () => {
   - CSS classes `.display`, `.heading`, `.body`, `.strong`, `.wrap` (side margin) and variables `--ink`, `--shell`, `--line`, `--line-small`
   - `<Icon name size="small|medium|row|device" />`: 40/32, 72/48, 96/56 and 120/56 px. `device` adds the face and the blob
   - `<Drawing name />` with names `mouse-and-laptop`, `cable`, `mouse-waving`, `phone-with-magnifier`, `two-phones`, `printer-and-router`, `clock`, `smartphone`, `padlock`, `unplugged-plug`. It renders `<picture aria-hidden="true">` with an empty `alt`
-  - `<Section tone="shell|black" top={1..8 | null} bottom={1..8 | null}>`: section with ripped edges
+  - `<Section tone="shell|ink" top={1..8 | null} bottom={1..8 | null}>`: section with ripped edges
   - `<TornLine />`, `<Button href kind="main|second">`
 
 - [ ] **Step 1: Write the failing tests**
@@ -215,7 +215,7 @@ for (const n of names) for (const v of ['desktop', 'mobile'])
     expect(s).toContain('viewBox');
     expect(s).toContain(v === 'desktop' ? 'stroke-width="6"' : 'stroke-width="4"');
     expect(s).not.toMatch(/<image|href="http/);
-    expect(s).not.toMatch(/"(white|#fff|#ffffff)"/i);
+    expect(s).not.toMatch(/"(white|black|#fff|#ffffff|#000|#000000)"/i);
   });
 test('eight ripped edges', () => {
   for (let i = 1; i <= 8; i++) expect(readFileSync(`static/paper/edge-${i}.svg`, 'utf8')).toContain('<path');
@@ -236,7 +236,7 @@ test('each service has an icon', () => {
 - [ ] **Step 3: Export from Figma.** Export the drawing instances on the pages, not the components, because the instances have the correct line widths. Export the cable from `45:459` and the mobile Home hero. Export eight different ripped edges and one torn line. Export Rami's photo as WebP, at most 200 KB. Make `og.png` (1200 x 630) from the Home hero. Make `favicon.svg` from the mouse.
 - [ ] **Step 4: Write `app.css`.** Import the font from `@fontsource-variable/atkinson-hyperlegible-next`, Latin files only. If that package does not exist, take the OFL files from the Google Fonts repository. Sizes are linear between 390 and 1440 px, for example Display `clamp(3.25rem, 1.587rem + 9.905vw, 10.5rem)`. Use `rem` in each `clamp`, so that zoom works.
 - [ ] **Step 5: Write the components.** `Icon` draws the paths on a 24 grid with `vector-effect="non-scaling-stroke"`, so that the line width is in pixels.
-- [ ] **Step 6: Build `/dev/parts`** with every icon size, drawing, edge and button, on shell and on black. The route returns 404 when `dev` from `$app/environment` is false.
+- [ ] **Step 6: Build `/dev/parts`** with every icon size, drawing, edge and button, on shell and on ink. The route returns 404 when `dev` from `$app/environment` is false.
 - [ ] **Step 7: Run `bun test` and `bun run check`.** Then compare `/dev/parts` with Figma at 1440 and 390 px.
 - [ ] **Step 8: Commit** `feat: add styles, icons and drawings`.
 
@@ -248,7 +248,7 @@ test('each service has an icon', () => {
 **Interfaces:**
 - Consumes: `Contact`, `NAV`, Task 3 components
 - Produces:
-  - `<Header {contact} tone="shell|black" />`, `<Footer {contact} />` (Footer is in the layout), `<TearStrips {contact} />`
+  - `<Header {contact} tone="shell|ink" />`, `<Footer {contact} />` (Footer is in the layout), `<TearStrips {contact} />`
   - `<Paper tilt={number}>`, `<IconRow icon title text href? />`
   - `tests/server.ts`: `startSite(): Promise<{ get(path: string): Promise<{ status: number; html: string }>; stop(): void }>`. It runs `build/index.js` on a free port with the three public values set. It stops only the process that it started.
 

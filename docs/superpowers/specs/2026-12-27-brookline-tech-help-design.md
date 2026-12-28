@@ -90,7 +90,7 @@ There are two types at the start: "Security advisories" and "Guides". A new type
 
 ## Look
 
-Black on a light shell color, with large type. The site looks like a printed poster with torn paper and small, calm
+Dark ink on a light shell color, with large type. The site looks like a printed poster with torn paper and small, calm
 line drawings. The only color is in the patterns behind the drawings. Do not add sizes or text styles.
 
 | Text style  | Weight    | Desktop | Mobile |
@@ -101,17 +101,18 @@ line drawings. The only color is in the patterns behind the drawings. Do not add
 | Body strong | Bold      | 28      | 22     |
 
 - Font: Atkinson Hyperlegible Next for all text. It is made for people with low vision.
-- Colors: black `#000000` and shell `#FFF9E6` for all text, backgrounds, buttons, paper and drawings.
-  Shell is a very light yellow. Do not use pure white. It is the variable "Shell" in Figma.
+- Colors: ink `#4A4841` and shell `#FFF9E6` for all text, backgrounds, buttons, paper and drawings.
+  Shell is a very light yellow. Do not use pure white or pure black.
+  They are the variables "Ink" and "Shell" in Figma.
 - Rami's photo is black and white.
 - Pattern colors, only behind drawings: gold `#BFA66B`, navy `#46557A`, sage `#9DB08A`, blue `#7FA3C0`,
   peach `#E3B796`.
 - Side margin: 108 on desktop, 24 on mobile.
-- Space above and below a section: 144 on desktop and 72 on mobile. Black sections use 200 and 96,
+- Space above and below a section: 144 on desktop and 72 on mobile. Ink sections use 200 and 96,
   because the torn edges need the room.
 - Buttons are square. There is one style for the main action and one for the second action.
 - Icons are one set, in the same style as the drawings: round corners, round line ends and shell shapes.
-  On black sections the lines are in the shell color. There are no circles behind icons.
+  On ink sections the lines are in the shell color. There are no circles behind icons.
 - The seven device icons on Home and Services have a small face and a pattern blob. Other icons do not.
 - The current page is underlined in the desktop menu. Mobile has a full-screen menu.
 - Each page ends with the same shell footer: "Let's talk", the phone number and the waving mouse.
@@ -122,7 +123,7 @@ line drawings. The only color is in the patterns behind the drawings. Do not add
 
 ### Torn paper
 
-- **Section edges:** a ripped edge between shell and black sections, 150 high on desktop and 60 on
+- **Section edges:** a ripped edge between shell and ink sections, 150 high on desktop and 60 on
   mobile. There are eight profiles, so that the transitions differ. Export them from Figma as SVG.
 - **Dividing lines:** a torn line, 15 high on desktop and 9 on mobile.
 - **Tear-off strips:** below the splash on Home, Contact and the error page. Each strip has "Call Rami to
@@ -174,7 +175,7 @@ Movement (proposal, not drawn in Figma):
 
 ## Accessibility
 
-- Body text is 22 px or more. All text is black on shell or shell on black (about 20:1).
+- Body text is 22 px or more. All text is ink on shell or shell on ink (8.7:1).
 - Drawings, patterns, torn edges and cables are decoration. Screen readers skip them.
 - Only one tear-off strip is a link for the keyboard and for screen readers. The rest repeat it.
 - Tap targets are 56 px high or more. The phone number is a `tel:` link and is always visible as text.
