@@ -16,9 +16,9 @@
 <path d="M319 220C351 212 369 192 372 160" stroke-width="38" stroke-linecap="round" stroke="#4A4841"/>
 <rect x="70" y="126" width="259" height="192" rx="26" fill="#FFF9E6" stroke="#4A4841" stroke-width="6"/>
 <path d="M319 220C351 212 369 192 372 160" stroke-width="26" stroke-linecap="round" stroke="#FFF9E6"/>
-<ellipse cx="122" cy="190" rx="6.5" ry="8" fill="#4A4841"/><ellipse cx="190" cy="190" rx="6.5" ry="8" fill="#4A4841"/>
+<g transform="translate(43.5 12)"><ellipse cx="122" cy="190" rx="6.5" ry="8" fill="#4A4841"/><ellipse cx="190" cy="190" rx="6.5" ry="8" fill="#4A4841"/>
 <path d="M109 171L127 165M203 171L185 165" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4841"/>
-<path d="M141 212C146 204 151 204 156 212C161 204 166 204 171 212" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4841"/>
+<path d="M141 212C146 204 151 204 156 212C161 204 166 204 171 212" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#4A4841"/></g>
 <rect x="31" y="318" width="336" height="36" rx="18" fill="#FFF9E6" stroke="#4A4841" stroke-width="6"/>
 <path d="M330 342L392 404" stroke-width="25" stroke-linecap="round" stroke="#4A4841"/>
 <path d="M330 342L392 404" stroke-width="13" stroke-linecap="round" stroke="#FFF9E6"/>
