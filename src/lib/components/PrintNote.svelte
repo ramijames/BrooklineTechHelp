@@ -59,10 +59,15 @@
 		font-weight: 700;
 		cursor: pointer;
 	}
-	button:hover,
 	button:focus-visible {
 		outline: 6px solid var(--fg);
 		outline-offset: 6px;
+	}
+	@media (hover: hover) {
+		button:hover {
+			outline: 6px solid var(--fg);
+			outline-offset: 6px;
+		}
 	}
 	li {
 		display: flex;

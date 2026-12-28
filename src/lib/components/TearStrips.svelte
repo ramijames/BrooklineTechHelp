@@ -75,7 +75,14 @@
 		white-space: nowrap;
 	}
 	.strip:focus-visible {
-		outline-offset: -8px;
+		outline: none;
+	}
+	/* The top of the strip is above the section, so the ring starts lower. */
+	.strip:focus-visible::after {
+		content: '';
+		position: absolute;
+		inset: calc(var(--over) + 12px) 8px 8px;
+		outline: 4px solid var(--ink);
 	}
 	.half {
 		clip-path: polygon(0 0, 100% 0, 100% 60%, 89% 60.4%, 78% 56.2%, 67% 57%, 55% 52%, 44% 52.8%, 33% 46.6%, 22% 47.4%, 11% 42.5%, 0 43.3%);
@@ -114,11 +121,12 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.strip,
 		.paper {
-			transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+			transition: transform 0.18s ease-out;
 		}
 		/* The strips fall down when they scroll into view. */
 		.strips:global(.is-below) > :is(.strip, .paper) {
 			transform: rotateX(-80deg);
+			transition: none;
 		}
 		.strip:hover,
 		.paper:hover {

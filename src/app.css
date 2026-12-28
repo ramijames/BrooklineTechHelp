@@ -18,6 +18,8 @@
 	--gap: clamp(1.75rem, 1.257rem + 3.048vw, 4rem);
 	--edge: clamp(56px, 26.6px + 8.571vw, 150px);
 	--torn: clamp(9px, 6.8px + 0.571vw, 15px);
+	/* The height of the sticky header. */
+	--header: 56px;
 	--line: 4px;
 	--line-small: 2.5px;
 	/* One pixel of the 1440 px design. */
@@ -113,6 +115,9 @@ a {
 /* On a computer, the biggest text follows the width of the design.
    If the browser text is larger than usual, it does not grow out of its column. */
 @media (min-width: 68.75em) {
+	:root {
+		--header: 72px;
+	}
 	.display {
 		font-size: min(25.4px + 9.905vw, 168px);
 	}
@@ -123,7 +128,7 @@ a {
 
 /* Keep the target of a link or of the Tab key below the sticky header. */
 html {
-	scroll-padding-top: 88px;
+	scroll-padding-top: calc(var(--header) + 16px);
 }
 .wrap {
 	padding-inline: max(var(--margin), calc(50% - 612px));

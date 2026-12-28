@@ -20,10 +20,16 @@
 		text-align: center;
 		text-decoration: none;
 	}
-	.main:hover,
 	.main:focus-visible {
 		outline: 6px solid var(--fg);
 		outline-offset: 6px;
+	}
+	/* Touch screens keep the hover state after a tap, so they do not get this ring. */
+	@media (hover: hover) {
+		.main:hover {
+			outline: 6px solid var(--fg);
+			outline-offset: 6px;
+		}
 	}
 	.second {
 		display: inline-flex;

@@ -47,7 +47,11 @@ Write the text here.
 
 ## Add a service
 
-Add one entry to `src/lib/services.ts`.
+Edit `src/lib/services.ts`:
+
+- `SERVICES` is the list on the Services page.
+- `DEVICES` is the list on the home page. Its rows open and show a text and three points.
+- If a device is also a service, use `...from('slug')`. Then the text is in one place only.
 
 ## Before launch
 

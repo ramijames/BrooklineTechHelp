@@ -8,8 +8,8 @@ export const SERVICES: Service[] = [
 		slug: 'computers',
 		title: 'Computers',
 		icon: 'laptop',
-		text: 'Windows computers and Macs, new or old. We help when it is slow, stuck, or full of strange messages.',
-		points: ['Make a slow computer work better', 'Remove unwanted programs', 'Set up email, updates and backups']
+		text: 'Windows computers and Macs, new or old. We find out why it is slow or stuck, and we fix it with you.',
+		points: ['Speed up a slow computer', 'Check for malware and remove it', 'Set up backups, email and updates']
 	},
 	{
 		slug: 'phones-and-tablets',
@@ -22,15 +22,15 @@ export const SERVICES: Service[] = [
 		slug: 'internet-and-wifi',
 		title: 'Internet and Wi-Fi',
 		icon: 'router',
-		text: 'No connection, a weak signal, or a password nobody remembers.',
-		points: ['Get you back online', 'Improve the signal in every room', 'Connect your phone, computer and TV']
+		text: 'No connection, or a weak signal in one room. We test the whole home and find the cause.',
+		points: ['Get you back online', 'Improve the signal in every room', 'Set a strong password, and connect your devices']
 	},
 	{
 		slug: 'printers',
 		title: 'Printers',
 		icon: 'printer',
 		text: 'Paper jams, new ink, and the printer that says “offline”.',
-		points: ['Connect the printer to your devices', 'Clear jams and change the ink', 'Show you how to scan and copy']
+		points: ['Connect the printer to all your devices', 'Clear jams and change the ink', 'Set up scanning and copying']
 	}
 ];
 
@@ -43,13 +43,18 @@ export const ALSO: { title: string; icon: IconName; text: string }[] = [
 	{ title: 'Online forms', icon: 'form', text: 'We sit with you while you fill them in.' }
 ];
 
+/** The text and the points of a service, so that each text is in one place only. */
+const from = (slug: string) => {
+	const { text, points } = SERVICES.find((s) => s.slug === slug)!;
+	return { text, points };
+};
+
 /** The big list on the home page. Each one opens and shows the text and the points. */
 export const DEVICES: { title: string; icon: IconName; text: string; points: string[] }[] = [
 	{
 		title: 'Computers',
 		icon: 'laptop',
-		text: 'Windows computers and Macs, new or old. We find out why it is slow or stuck, and we fix it with you.',
-		points: ['Speed up a slow computer', 'Check for malware and remove it', 'Set up backups, email and updates']
+		...from('computers')
 	},
 	{
 		title: 'Phones',
@@ -66,8 +71,7 @@ export const DEVICES: { title: string; icon: IconName; text: string; points: str
 	{
 		title: 'Wi-Fi',
 		icon: 'router',
-		text: 'No connection, or a weak signal in one room. We test the whole home and find the cause.',
-		points: ['Get you back online', 'Improve the signal in every room', 'Set a strong password, and connect your devices']
+		...from('internet-and-wifi')
 	},
 	{
 		title: 'TVs',
@@ -78,8 +82,7 @@ export const DEVICES: { title: string; icon: IconName; text: string; points: str
 	{
 		title: 'Printers',
 		icon: 'printer',
-		text: 'Paper jams, new ink, and the printer that says “offline”.',
-		points: ['Connect the printer to all your devices', 'Clear jams and change the ink', 'Set up scanning and copying']
+		...from('printers')
 	},
 	{
 		title: 'Even fax',

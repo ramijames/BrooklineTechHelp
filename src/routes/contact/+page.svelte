@@ -34,7 +34,7 @@
 		even
 		items={[
 			{ icon: 'clock', title: 'When we answer', first: '[Days and hours]', text: 'You can send an email at any hour.' },
-			{ icon: 'mail', title: 'Email', first: contact.email, mail: contact.emailHref ?? undefined, text: 'We write back as soon as we can.' },
+			{ icon: 'mail', title: 'Email', ...(contact.emailHref ? { mail: { address: contact.email, href: contact.emailHref } } : { first: contact.email }), text: 'We write back as soon as we can.' },
 			{ icon: 'pin', title: 'Where we work', first: 'Brookline, Massachusetts', text: 'We always come to you.' }
 		]}
 	/>

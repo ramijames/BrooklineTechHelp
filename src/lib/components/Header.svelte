@@ -59,6 +59,7 @@
 		column-gap: 1rem;
 	}
 	header {
+		min-height: var(--header);
 		position: sticky;
 		top: 0;
 		z-index: 10;

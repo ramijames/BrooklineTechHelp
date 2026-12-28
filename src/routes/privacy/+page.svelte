@@ -8,7 +8,6 @@
 <Seo title="Privacy policy" description="What Brookline Tech Help knows about you, why we need it, and how long we keep it. We don’t sell your information." path="/privacy" />
 
 <LegalPage
-	{contact}
 	title="Privacy policy"
 	updated="[date]"
 	short={['We only ask for what we need to help you.', 'We don’t sell your information.', 'We don’t keep your passwords.']}

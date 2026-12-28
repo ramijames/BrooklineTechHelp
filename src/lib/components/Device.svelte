@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { IconName } from '$lib/icons';
+	import { EASE, lessMotion, rise } from '$lib/motion';
 	import Icon from './Icon.svelte';
 	type Props = { title: string; icon: IconName; text: string; points: string[] };
 	let { title, icon, text, points }: Props = $props();
@@ -7,45 +8,42 @@
 	let details: HTMLDetailsElement;
 	let more: HTMLElement;
 	let picture: HTMLElement;
-	let open = $state(false);
+	/** The one value that says where the row is. The browser attribute "open" is set in all states except "closed". */
+	type Phase = 'closed' | 'opening' | 'open' | 'closing';
+	let phase = $state<Phase>('closed');
 	let running: Animation | undefined;
 
-	const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
-
-	// Without JavaScript, the browser opens and closes the row by itself.
+	// Without JavaScript, or with less motion, the browser opens and closes the row by itself.
 	function toggle(e: MouseEvent) {
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (lessMotion()) return;
 		e.preventDefault();
+		const opens = phase === 'closed' || phase === 'closing';
 		const from = details.open ? more.offsetHeight : 0;
 		running?.cancel();
-		open = !open;
-		if (open) details.open = true;
-		const to = open ? more.scrollHeight : 0;
-		running = more.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: open ? 450 : 300, easing: EASE });
+		phase = opens ? 'opening' : 'closing';
+		if (opens) details.open = true;
+		const to = opens ? more.scrollHeight : 0;
+		running = more.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: opens ? 450 : 300, easing: EASE });
 		running.onfinish = () => {
-			running = undefined;
-			if (!open) details.open = false;
+			phase = opens ? 'open' : 'closed';
+			details.open = opens;
 		};
-		if (!open) return;
-		more.querySelectorAll('.part').forEach((el, i) =>
-			el.animate(
-				[
-					{ opacity: 0, translate: '0 16px' },
-					{ opacity: 1, translate: '0 0' }
-				],
-				{ duration: 400, delay: 80 + i * 70, easing: EASE, fill: 'backwards' }
-			)
-		);
+		if (!opens) return;
+		more.querySelectorAll('.part').forEach((el, i) => rise(el, { from: 16, duration: 400, delay: 80 + i * 70 }));
 		picture.animate([{ rotate: '0deg' }, { rotate: '-9deg' }, { rotate: '7deg' }, { rotate: '-3deg' }, { rotate: '0deg' }], { duration: 600, easing: 'ease-in-out' });
+	}
+
+	// The browser can also change the row, for example when a search on the page finds its text.
+	function follow() {
+		if (phase === 'open' || phase === 'closed') phase = details.open ? 'open' : 'closed';
 	}
 </script>
 
-<details bind:this={details} ontoggle={() => !running && (open = details.open)}>
-	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<details bind:this={details} ontoggle={follow}>
 	<summary onclick={toggle}>
 		<h2 class="big">{title}</h2>
 		<span class="picture" bind:this={picture}><Icon name={icon} size="device" /></span>
-		<span class={['plus', open && 'minus']} aria-hidden="true"></span>
+		<span class={['plus', (phase === 'opening' || phase === 'open') && 'minus']} aria-hidden="true"></span>
 	</summary>
 	<div class="more" bind:this={more}>
 		<div class="inner">

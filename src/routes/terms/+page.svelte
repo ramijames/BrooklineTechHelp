@@ -7,7 +7,6 @@
 <Seo title="Terms and conditions" description="The terms for a visit from Brookline Tech Help, in plain words: the price, changes, your data, and what we do if something goes wrong." path="/terms" />
 
 <LegalPage
-	contact={data.contact}
 	title="Terms and conditions"
 	updated="[date]"
 	short={['We tell you the price before we start.', 'You type your passwords yourself.', 'You can cancel a visit at any time, and it costs you nothing.']}

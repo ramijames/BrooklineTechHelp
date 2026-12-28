@@ -3,7 +3,7 @@
 	import Icon from './Icon.svelte';
 	import TornLine from './TornLine.svelte';
 	/** Large icon, heading, and an optional text at the side. */
-	type Item = { icon: IconName; title: string; text?: string; href?: string; /** A first line above the text. */ first?: string; mail?: string };
+	type Item = { icon: IconName; title: string; text?: string; href?: string; /** A first line above the text. */ first?: string; mail?: { address: string; href: string } };
 	/** Use level 2 if the section has no headline of its own. */
 	let { items, level = 3, even = false }: { items: Item[]; level?: 2 | 3; even?: boolean } = $props();
 </script>
@@ -19,7 +19,7 @@
 				</svelte:element>
 				{#if item.text}
 					<p>
-						{#if item.mail}<a class="mail" href={item.mail}>{item.first?.split('@')[0]}@<wbr />{item.first?.split('@')[1]}</a><br />{:else if item.first}{item.first}<br />{/if}
+						{#if item.mail}<a class="mail" href={item.mail.href}>{#each item.mail.address.split('@') as part, i (i)}{#if i}@<wbr />{/if}{part}{/each}</a><br />{:else if item.first}{item.first}<br />{/if}
 						{item.text}
 					</p>
 				{/if}

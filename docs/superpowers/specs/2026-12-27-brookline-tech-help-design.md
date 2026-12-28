@@ -149,7 +149,7 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 
 - Home: a mouse and a laptop. The mouse cable makes one big and one small loop, goes
   around the headline and ends in a USB plug.
-  A phone with a magnifying glass is further down the page.
+  A worried laptop with a bug under a magnifying glass is further down the page, in the malware section.
 - Home, Contact and Parents: two phones that hold hands.
 - Services: a printer and a Wi-Fi router.
 - Prices: an alarm clock.
@@ -166,6 +166,9 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 
 Movement (proposal, not drawn in Figma):
 
+- The header stays at the top. It is see-through, with a 12 px blur.
+- Content below the screen moves in when the visitor scrolls to it. The top of each page shows at once.
+- The device rows on Home open and close with a short movement.
 - The tear-off strips move a little when the pointer goes over them.
 - The happy ending on the parents page appears one message at a time, for 3 seconds in total. It plays once.
 - Buttons and links respond to the pointer and to the keyboard in less than 200 ms.
@@ -179,7 +182,7 @@ Movement (proposal, not drawn in Figma):
 - Drawings, patterns, torn edges and cables are decoration. Screen readers skip them.
 - Only one tear-off strip is a link for the keyboard and for screen readers. The rest repeat it.
 - Tap targets are 56 px high or more. The phone number is a `tel:` link and is always visible as text.
-- The layout works at 200% zoom and with the keyboard. Motion is minimal and obeys reduced-motion.
+- The layout works at 200% zoom and with the keyboard. Motion obeys reduced-motion.
 
 ## Technical
 

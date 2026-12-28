@@ -1,11 +1,10 @@
 <script lang="ts">
-	import type { Contact } from '$lib/site';
 	import Hero from './Hero.svelte';
 	import Points from './Points.svelte';
 	import Rows from './Rows.svelte';
 	import Section from './Section.svelte';
-	type Props = { contact: Contact; title: string; updated: string; short: string[]; rows: { title: string; text: string }[] };
-	let { contact, title, updated, short, rows }: Props = $props();
+	type Props = { title: string; updated: string; short: string[]; rows: { title: string; text: string }[] };
+	let { title, updated, short, rows }: Props = $props();
 </script>
 
 {#snippet heading()}<span class="legal">{title}</span>{/snippet}
