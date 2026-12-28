@@ -23,7 +23,7 @@
 	/* One pixel of the 1440 px design. */
 	--u: calc(min(100vw, 1440px) / 1440);
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
 	:root {
 		--line: 6px;
 		--line-small: 3px;
@@ -54,6 +54,10 @@ img {
 	display: block;
 	max-width: 100%;
 }
+/* Let long words wrap, and do not let them make a column wider. */
+:where(main, footer, dialog) :where(div, ul, ol, li, dl, p, h1, h2, h3) {
+	min-width: 0;
+}
 ul,
 ol {
 	padding: 0;
@@ -76,26 +80,28 @@ a {
 }
 
 .display {
-	font-size: clamp(3rem, 1.586rem + 9.905vw, 10.5rem);
+	font-size: min(clamp(3rem, 1.586rem + 9.905vw, 10.5rem), 17vw);
 	font-weight: 800;
 	line-height: 0.92;
 	letter-spacing: -0.03em;
 }
 .heading {
-	font-size: clamp(2.5rem, 2.457rem + 1.714vw, 4rem);
+	font-size: min(clamp(2.5rem, 2.457rem + 1.714vw, 4rem), 14vw);
 	font-weight: 800;
 	line-height: 1.05;
 	letter-spacing: -0.025em;
 }
 /* The phone number and the big lists: Display on desktop, Heading on mobile. */
 .big {
-	font-size: clamp(2.2rem, 0.04rem + 11.62vw, 10.5rem);
+	font-size: clamp(min(2.2rem, 11vw), 0.04rem + 11.62vw, 10.5rem);
 	font-weight: 800;
 	line-height: 0.95;
 	letter-spacing: -0.03em;
 }
 .number {
-	display: block;
+	display: flex;
+	align-items: center;
+	min-height: 56px;
 	width: fit-content;
 	white-space: nowrap;
 	text-decoration: none;
@@ -125,14 +131,15 @@ a {
 }
 .link {
 	font-weight: 700;
-	display: inline-block;
-	padding-block: 0.4em;
+	display: inline-flex;
+	align-items: center;
+	min-height: 56px;
 }
 .two {
 	display: grid;
 	gap: var(--gap);
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
 	.two {
 		grid-template-columns: 1fr 1fr;
 		align-items: center;

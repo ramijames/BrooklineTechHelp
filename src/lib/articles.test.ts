@@ -41,3 +41,6 @@ test('the fire inspector advisory is complete', () => {
 	expect(a.todo?.steps).toEqual(['Ask for ID.', 'Call the fire station.', 'Tell the police.']);
 	expect(a.source?.url).toBe('https://www.mspnews.org/post/psa-impersonation-of-fire-department-officials-to-facilitate-fraud');
 });
+test('names the file when the YAML is wrong', () => {
+	expect(() => parseArticle('/x/colon.md', guide().replace('title: T', 'title: Scam: be careful'))).toThrow(/colon\.md/);
+});

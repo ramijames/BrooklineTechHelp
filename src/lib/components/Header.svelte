@@ -55,23 +55,29 @@
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 1rem;
+		flex-wrap: wrap;
+		column-gap: 1rem;
+	}
+	a,
+	button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 56px;
 	}
 	.brand {
 		text-decoration: none;
-		padding-block: 0.25rem;
 	}
 	header nav {
 		display: none;
 	}
 	.menu,
 	button {
-		padding: 0.25rem 0;
 		text-decoration: underline;
 		text-underline-offset: 0.18em;
 		text-decoration-thickness: 0.08em;
 	}
 	button {
+		padding: 0;
 		border: 0;
 		background: none;
 		color: inherit;
@@ -79,7 +85,7 @@
 		font-weight: 700;
 		cursor: pointer;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		header nav {
 			display: flex;
 			gap: clamp(1rem, 5.6vw - 2.8rem, 2.25rem);
@@ -89,7 +95,6 @@
 		}
 		header nav a {
 			text-decoration: none;
-			padding-block: 0.25rem;
 		}
 		header nav a:hover,
 		header nav a[aria-current] {
@@ -108,7 +113,7 @@
 		max-width: none;
 		max-height: none;
 		border: 0;
-		padding: 24px var(--margin) 40px;
+		padding: 16px var(--margin) 40px;
 		background: var(--bg);
 		color: var(--fg);
 	}
@@ -116,7 +121,7 @@
 		margin-block: 1.5rem 1.25rem;
 	}
 	dialog nav a {
-		display: block;
+		display: flex;
 		padding-block: 0.3em;
 		text-decoration: none;
 	}

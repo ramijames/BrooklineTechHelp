@@ -116,7 +116,7 @@
 		gap: 12px 32px;
 		padding-block: 24px 32px;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		h2.display {
 			max-width: 6.5em;
 		}

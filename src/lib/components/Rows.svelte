@@ -23,7 +23,7 @@
 		padding-block: 24px 28px;
 		overflow-wrap: anywhere;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.row {
 			grid-template-columns: 480px 1fr;
 		}

@@ -173,18 +173,18 @@
 		aspect-ratio: 3 / 4;
 		object-fit: cover;
 	}
-	@media (min-width: 700px) {
+	@media (min-width: 43.75em) {
 		.facts {
 			grid-template-columns: 1fr 1fr;
 		}
 	}
-	@media (min-width: 1360px) {
+	@media (min-width: 85em) {
 		.facts {
 			display: flex;
 			justify-content: space-between;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.bigger {
 			position: relative;
 		}

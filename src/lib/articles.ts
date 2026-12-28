@@ -45,7 +45,12 @@ export function parseArticle(path: string, raw: string): Article {
 	if (!parts) throw new Error(`Article ${file}: the block between the "---" lines is missing.`);
 
 	// The core schema keeps dates as text.
-	const f = (parse(parts[1], { schema: 'core' }) ?? {}) as Record<string, any>;
+	let f: Record<string, any>;
+	try {
+		f = parse(parts[1], { schema: 'core' }) ?? {};
+	} catch (e) {
+		throw new Error(`Article ${file}: ${(e as Error).message}\nPut a text that contains a colon between quotes.`, { cause: e });
+	}
 	need(isText(f.title), 'title');
 	need(isText(f.summary), 'summary');
 	need(isDate(f.date), 'date');

@@ -46,6 +46,7 @@
 			<p>They need someone who can sit next to them and take the time. After a long day at work, or from another city, that is hard to do.</p>
 		</div>
 		<Chat
+			animate={false}
 			time="Mom · Today 2:14 PM"
 			messages={[
 				{ from: 'mom', text: 'The printer stopped again.' },
@@ -159,18 +160,18 @@
 		aspect-ratio: 3 / 4;
 		object-fit: cover;
 	}
-	@media (min-width: 700px) {
+	@media (min-width: 43.75em) {
 		.facts {
 			grid-template-columns: 1fr 1fr;
 		}
 	}
-	@media (min-width: 1360px) {
+	@media (min-width: 85em) {
 		.facts {
 			display: flex;
 			justify-content: space-between;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.who {
 			grid-template-columns: 480px 1fr;
 			gap: 96px;

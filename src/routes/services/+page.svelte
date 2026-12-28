@@ -79,7 +79,7 @@
 	.also {
 		max-width: 7em;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.details {
 			grid-template-columns: 1fr 1fr;
 		}

@@ -19,7 +19,7 @@ export async function startSite(env: Record<string, string> = {}) {
 	const base = `http://127.0.0.1:${port}`;
 	for (let i = 0; ; i++) {
 		try {
-			await fetch(`${base}/robots.txt`);
+			await fetch(`${base}/robots.txt`, { signal: AbortSignal.timeout(1000) });
 			break;
 		} catch (e) {
 			if (i > 50 || proc.exitCode !== null) {

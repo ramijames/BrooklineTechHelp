@@ -79,7 +79,7 @@
 		display: block;
 		overflow-wrap: break-word;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.title {
 			max-width: 4.75em;
 		}

@@ -20,19 +20,24 @@
 		text-align: center;
 		text-decoration: none;
 	}
+	/* The text color is the page color, so the ring needs the other one. */
+	.main:focus-visible {
+		outline-color: var(--fg);
+	}
 	.main:hover {
 		text-decoration: underline;
 	}
 	.second {
-		display: inline-block;
-		padding-block: 12px;
+		display: inline-flex;
+		align-items: center;
+		min-height: 56px;
 		font-weight: 700;
 		overflow-wrap: anywhere;
 	}
 	.second:hover {
 		text-decoration-thickness: 0.14em;
 	}
-	@media (max-width: 599px) {
+	@media (max-width: 37.49em) {
 		.main {
 			width: 100%;
 			padding-inline: 16px;

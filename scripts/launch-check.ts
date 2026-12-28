@@ -1,8 +1,13 @@
-/** Finds the [placeholders] that remain on the built site. Ends with code 1 if it finds one. */
+/** Finds wrong settings, and the [placeholders] that remain on the built site. Ends with code 1 if it finds one. */
 import { startSite } from '../tests/server';
+import { missingSettings } from './settings';
+
+// Bun reads .env, so these are the real settings.
+const missing = missingSettings(process.env);
+for (const name of missing) console.log(`.env  ${name} is empty or wrong`);
 
 const site = await startSite();
-let found = 0;
+let found = missing.length;
 try {
 	const map = (await site.get('/sitemap.xml')).html;
 	const paths = [...map.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || '/');

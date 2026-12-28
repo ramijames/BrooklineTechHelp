@@ -22,7 +22,7 @@
 </script>
 
 <picture aria-hidden="true">
-	<source media="(min-width: 1100px)" srcset="/drawings/{name}-desktop.svg" width={s[0]} height={s[1]} />
+	<source media="(min-width: 68.75em)" srcset="/drawings/{name}-desktop.svg" width={s[0]} height={s[1]} />
 	<img src="/drawings/{name}-mobile.svg" alt="" width={s[2]} height={s[3]} loading={lazy ? 'lazy' : 'eager'} />
 </picture>
 

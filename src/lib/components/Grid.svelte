@@ -25,12 +25,12 @@
 		gap: 12px;
 		align-content: start;
 	}
-	@media (min-width: 700px) {
+	@media (min-width: 43.75em) {
 		ul {
 			grid-template-columns: 1fr 1fr;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		ul {
 			grid-template-columns: repeat(3, 1fr);
 			row-gap: 64px;

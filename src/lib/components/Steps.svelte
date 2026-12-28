@@ -27,7 +27,7 @@
 		gap: 16px;
 		padding-block: 24px 32px;
 	}
-	@media (min-width: 700px) {
+	@media (min-width: 43.75em) {
 		.row {
 			grid-template-columns: auto 1fr;
 			column-gap: 32px;
@@ -37,7 +37,7 @@
 			grid-column: 2;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.row {
 			grid-template-columns: 96px 580fr 452fr;
 			column-gap: 48px;

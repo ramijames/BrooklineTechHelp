@@ -47,7 +47,7 @@
 	.device {
 		--size: 56px;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.small {
 			--size: 40px;
 		}

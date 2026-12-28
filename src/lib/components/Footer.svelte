@@ -53,11 +53,12 @@
 	}
 	.links {
 		display: grid;
-		gap: 0.5rem;
 	}
 	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 56px;
 		text-decoration: none;
-		padding-block: 0.25rem;
 	}
 	.links a:hover {
 		text-decoration: underline;
@@ -67,7 +68,7 @@
 			width: 84px;
 		}
 	}
-	@media (min-width: 600px) {
+	@media (min-width: 37.5em) {
 		.actions {
 			display: flex;
 			flex-wrap: wrap;
@@ -77,13 +78,13 @@
 		.links {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 0.5rem 2.25rem;
+			gap: 0 2.25rem;
 		}
 		.links a:first-child {
 			flex-basis: 100%;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.links a:first-child {
 			flex-basis: auto;
 			margin-right: auto;

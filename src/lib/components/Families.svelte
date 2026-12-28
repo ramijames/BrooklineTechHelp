@@ -35,7 +35,7 @@
 	h2 {
 		max-width: 8.6em;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.row {
 			grid-template-columns: 1fr 1fr;
 			gap: 3rem;

@@ -81,7 +81,7 @@
 	a {
 		overflow-wrap: anywhere;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		ul {
 			grid-template-columns: 1fr auto 1fr;
 		}

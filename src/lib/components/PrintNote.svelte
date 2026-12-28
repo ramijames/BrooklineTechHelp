@@ -59,6 +59,9 @@
 		font-weight: 700;
 		cursor: pointer;
 	}
+	button:focus-visible {
+		outline-color: var(--fg);
+	}
 	button:hover {
 		text-decoration: underline;
 	}
@@ -70,9 +73,9 @@
 	.phone {
 		white-space: nowrap;
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.columns {
-			grid-template-columns: 451px 1fr;
+			grid-template-columns: minmax(0, 451px) 1fr;
 		}
 	}
 </style>

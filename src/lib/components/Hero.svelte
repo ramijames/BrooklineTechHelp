@@ -55,7 +55,7 @@
 	.hero {
 		--m: calc(min(100vw, 480px) / 390);
 		position: relative;
-		padding-block: 24px var(--space);
+		padding-block: 16px var(--space);
 	}
 	.edged {
 		padding-bottom: var(--space-ink);
@@ -87,7 +87,7 @@
 		gap: clamp(2.5rem, 2.07rem + 3.81vw, 5.5rem);
 	}
 	#content {
-		margin-top: calc(var(--ms) * var(--m) - 24px - 2.2rem - 2.5rem);
+		margin-top: calc(var(--ms) * var(--m) - 72px - 2.5rem);
 		display: grid;
 		gap: inherit;
 	}
@@ -110,12 +110,21 @@
 		height: var(--edge);
 	}
 	/* The mobile cable fits the usual phone widths only. */
-	@media (max-width: 359px), (min-width: 440px) and (max-width: 1099px) {
+	@media (max-width: 359px), (min-width: 440px) and (max-width: 68.74em) {
 		.cable {
 			display: none;
 		}
 	}
-	@media (min-width: 600px) {
+	/* A phone with very large text. The words get all the space. */
+	@media (max-width: 19em) {
+		.stage {
+			display: none;
+		}
+		#content {
+			margin-top: 0;
+		}
+	}
+	@media (min-width: 37.5em) {
 		.actions {
 			display: flex;
 			flex-wrap: wrap;
@@ -123,14 +132,14 @@
 			gap: 1rem 2.5rem;
 		}
 	}
-	@media (max-width: 1099px) {
+	@media (max-width: 68.74em) {
 		h1 :global(br) {
 			display: none;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.hero {
-			padding-top: 40px;
+			padding-top: 32px;
 			padding-bottom: calc(120 * var(--u));
 		}
 		.edged {
@@ -146,7 +155,7 @@
 			gap: calc(88 * var(--u));
 		}
 		#content {
-			margin-top: calc((var(--ds) - 88) * var(--u) - 40px - 2.6rem);
+			margin-top: calc((var(--ds) - 88) * var(--u) - 88px);
 		}
 		.row {
 			display: flex;

@@ -4,7 +4,7 @@ import { startSite } from './server';
 let site: Awaited<ReturnType<typeof startSite>>;
 beforeAll(async () => {
 	site = await startSite();
-});
+}, 20_000);
 afterAll(() => site?.stop());
 
 test('each page has the menu, the number and the footer in the HTML', async () => {

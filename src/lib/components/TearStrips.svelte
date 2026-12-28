@@ -93,17 +93,17 @@
 	.cut3 {
 		clip-path: polygon(0 0, 0 25%, 8% 30%, 17% 59%, 26% 60%, 30% 47%, 45% 46%, 55% 32%, 63% 28%, 70% 36%, 88% 26%, 92% 51%, 100% 62%, 100% 0);
 	}
-	@media (max-width: 599px) {
+	@media (max-width: 37.49em) {
 		.strips > .t {
 			display: none;
 		}
 	}
-	@media (max-width: 1099px) {
+	@media (max-width: 68.74em) {
 		.strips > .d {
 			display: none;
 		}
 	}
-	@media (min-width: 1100px) {
+	@media (min-width: 68.75em) {
 		.strips {
 			perspective: 2400px;
 		}

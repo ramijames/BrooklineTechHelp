@@ -27,11 +27,20 @@
 			21% calc(100% - 17px), 16% calc(100% - 8px), 10% calc(100% - 20px), 5% calc(100% - 9px), 0 calc(100% - 14px)
 		);
 	}
-	@media (max-width: 1099px) {
+	@media (max-width: 68.74em) {
 		.paper {
 			justify-self: start;
 			width: calc(100% - 20px);
 			margin-left: 4px;
+		}
+	}
+	/* A phone with very large text. */
+	@media (max-width: 19em) {
+		.paper {
+			width: 100%;
+			margin-left: 0;
+			padding: 0.75rem 0.75rem calc(0.75rem + var(--h));
+			transform: none;
 		}
 	}
 </style>
