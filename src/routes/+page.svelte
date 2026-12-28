@@ -89,7 +89,7 @@
 
 <Section tone="ink" top={1} bottom={5}>
 	<div class="malware">
-		<h2 class="display">Think you have <br class="wide" />malware on <br class="wide" />your computer?</h2>
+		<h2 class="display">Malware <br class="wide" />issues?</h2>
 		<div class="drawing"><Drawing name="laptop-with-bug" /></div>
 		<div class="advice">
 			<p>Pop-ups, a new search page, or a computer that is suddenly slow can be signs of a virus. Don’t call a number in a pop-up. We come to you, check the computer, and remove what does not belong there.</p>
@@ -192,23 +192,22 @@
 		.malware {
 			grid-template-columns: 1fr auto;
 			align-items: end;
-			gap: 4rem;
+			gap: 3rem 4rem;
 		}
 		.wide {
 			display: inline;
 		}
 		.malware h2 {
 			font-size: min(23px + 9.6vw, 161px);
-			grid-column: 1 / -1;
 		}
 		.advice {
-			order: 1;
+			grid-row: 2;
 			max-width: 40rem;
 		}
 		.drawing {
-			order: 2;
+			grid-area: 1 / 2 / span 2;
 			width: calc(430 * var(--u));
-			margin: calc(-60 * var(--u)) -30px 0 0;
+			margin-right: -30px;
 		}
 		.who {
 			grid-template-columns: 480px 1fr;

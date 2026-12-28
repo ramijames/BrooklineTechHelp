@@ -88,7 +88,7 @@ test('each device on the home page opens and has its text in the HTML', async ()
 	const { html } = await site.get('/');
 	expect(html.match(/<details/g)?.length).toBe(7);
 	expect(html).toContain('Move contacts and photos to a new phone');
-	expect(html.replace(/<br[^>]*>/g, '')).toContain('Think you have malware on your computer?');
+	expect(html.replace(/<br[^>]*>/g, '')).toContain('Malware issues?');
 	expect(html).not.toContain('Until you can read it');
 	const services = (await site.get('/services')).html;
 	for (const s of SERVICES) for (const page of [html, services]) expect(page).toContain(`>${s.title}</h2>`);
