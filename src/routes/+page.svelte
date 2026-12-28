@@ -8,6 +8,7 @@
 	import Phone from '$lib/components/Phone.svelte';
 	import Points from '$lib/components/Points.svelte';
 	import Photo from '$lib/components/Photo.svelte';
+	import Reviews from '$lib/components/Reviews.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import Steps from '$lib/components/Steps.svelte';
@@ -15,6 +16,7 @@
 	import TornLine from '$lib/components/TornLine.svelte';
 	import type { IconName } from '$lib/icons';
 	import { SERVICES } from '$lib/services';
+	import { REVIEWS } from '$lib/reviews';
 	import { NAME } from '$lib/site';
 
 	let { data } = $props();
@@ -35,6 +37,7 @@
 		...(contact.phoneHref && { telephone: contact.phoneHref.slice(4) }),
 		...(contact.emailHref && { email: contact.email }),
 		address: { '@type': 'PostalAddress', addressLocality: 'Brookline', addressRegion: 'MA', addressCountry: 'US' },
+		openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
 		areaServed: { '@type': 'City', name: 'Brookline, Massachusetts' }
 	});
 </script>
@@ -113,7 +116,12 @@
 	</div>
 </Section>
 
-<Section joined>
+<Section tone="ink" top={4} bottom={6}>
+	<h2 class="display">What <br class="wide" />clients say</h2>
+	<Reviews items={[REVIEWS.ellen, REVIEWS.carol, REVIEWS.george]} />
+</Section>
+
+<Section>
 	<h2 class="heading">How a visit works</h2>
 	<Steps
 		items={[

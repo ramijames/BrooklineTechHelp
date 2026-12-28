@@ -158,6 +158,11 @@ face and short arms. They have no legs. Behind each one is a soft blob with a th
 - Page not found: an unplugged plug that shrugs.
 - Footer: a mouse that waves.
 
+## Hours and reviews
+
+- We answer the phone Monday to Friday, 9 am to 6 pm, Eastern time.
+- The reviews are real. The names are changed. Each page with a review says so.
+
 ## Delight
 
 - Parents: messages from a parent near the top get a happy ending before the footer.
@@ -197,7 +202,6 @@ Movement (proposal, not drawn in Figma):
 
 ## Needed from the owner before launch
 
-- Opening hours.
 - The text of the first guides.
 - Legal company name and address.
 - Insurer and type of cover.

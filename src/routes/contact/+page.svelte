@@ -7,6 +7,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import Steps from '$lib/components/Steps.svelte';
 	import TearStrips from '$lib/components/TearStrips.svelte';
+	import { HOURS } from '$lib/site';
 	let { data } = $props();
 	const contact = $derived(data.contact);
 </script>
@@ -33,7 +34,7 @@
 		level={2}
 		even
 		items={[
-			{ icon: 'call', title: 'If we don’t pick up', text: 'Leave your name and number. We will call you back.' },
+			{ icon: 'clock', title: 'When we answer', first: `${HOURS}, Eastern time.`, text: 'If we don’t pick up, leave your name and number. We will call you back.' },
 			{ icon: 'mail', title: 'Email', ...(contact.emailHref ? { mail: { address: contact.email, href: contact.emailHref } } : { first: contact.email }), text: 'You can write at any hour. We write back as soon as we can.' },
 			{ icon: 'pin', title: 'Where we work', first: 'Brookline, Massachusetts', text: 'We always come to you.' }
 		]}

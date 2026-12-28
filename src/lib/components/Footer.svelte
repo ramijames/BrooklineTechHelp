@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { NAME, NAV, type Contact } from '$lib/site';
+	import { HOURS, NAME, NAV, type Contact } from '$lib/site';
 	import Button from './Button.svelte';
 	import Drawing from './Drawing.svelte';
 	import Phone from './Phone.svelte';
@@ -11,7 +11,7 @@
 	<div class="mouse"><Drawing name="mouse-waving" /></div>
 	<h2 class="heading">Let’s talk</h2>
 	<Phone {contact} />
-	<p>If we don’t pick up, leave your name and number. We will call you back.</p>
+	<p>We answer {HOURS}. If we don’t pick up, leave your name and number. We will call you back.</p>
 	<div class="actions">
 		<Button href={contact.phoneHref}>Call us now</Button>
 		<Button href={contact.emailHref} kind="second">{contact.email}</Button>

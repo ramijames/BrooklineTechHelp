@@ -24,6 +24,9 @@ export function makeContact(env: PublicEnv): Contact {
 
 export const NAME = 'Brookline Tech Help';
 
+/** When we answer the phone. */
+export const HOURS = 'Monday to Friday, 9 am to 6 pm';
+
 export const NAV = [
 	{ href: '/services', label: 'Services' },
 	{ href: '/prices', label: 'Prices' },

@@ -37,10 +37,10 @@ real:
       title: They never ask for photos by text
       text: Not of your fire extinguisher, and not of anything else.
 todo:
-  text: Hang up first. Then call the Brookline Fire Department at (617) 730-2272, and ask if the visit is real. If you lost money, call the Brookline Police at (617) 730-2222. In an emergency, call 911.
+  text: Hang up first. Then call your fire department, and ask if the visit is real. Find the number yourself. Don’t use a number that the caller gives you. If you lost money, tell the police quickly.
   noteTitle: If someone calls about a fire inspection
   steps:
     - Hang up.
     - Don’t pay.
-    - Call the fire station. (617) 730-2272
+    - Call the fire station yourself.
 ---

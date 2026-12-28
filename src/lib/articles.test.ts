@@ -38,7 +38,7 @@ test('the fire inspector advisory is complete', () => {
 	expect(a.title).toBe('Fire inspector scam');
 	expect(a.date).toBe('2026-12-17');
 	expect(a.signs?.length).toBe(5);
-	expect(a.todo?.steps).toEqual(['Hang up.', 'Don’t pay.', 'Call the fire station. (617)\u00a0730-2272']);
+	expect(a.todo?.steps).toEqual(['Hang up.', 'Don’t pay.', 'Call the fire station yourself.']);
 	expect(a.source?.url).toBe('https://www.mspnews.org/post/psa-impersonation-of-fire-department-officials-to-facilitate-fraud');
 });
 test('names the file when the YAML is wrong', () => {

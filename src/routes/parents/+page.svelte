@@ -6,10 +6,12 @@
 	import Points from '$lib/components/Points.svelte';
 	import Rows from '$lib/components/Rows.svelte';
 	import Photo from '$lib/components/Photo.svelte';
+	import Reviews from '$lib/components/Reviews.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import Steps from '$lib/components/Steps.svelte';
 	import type { IconName } from '$lib/icons';
+	import { REVIEWS } from '$lib/reviews';
 	let { data } = $props();
 	const contact = $derived(data.contact);
 
@@ -75,6 +77,7 @@
 			/>
 		</div>
 	</div>
+	<Reviews items={[REVIEWS.walter, REVIEWS.peter]} />
 </Section>
 
 <Section>

@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { NAMES_CHANGED } from '../src/lib/reviews';
 import { SERVICES } from '../src/lib/services';
+import { HOURS } from '../src/lib/site';
 import { startSite } from './server';
 
 let site: Awaited<ReturnType<typeof startSite>>;
@@ -90,4 +92,16 @@ test('each device on the home page opens and has its text in the HTML', async ()
 	expect(html).not.toContain('Until you can read it');
 	const services = (await site.get('/services')).html;
 	for (const s of SERVICES) for (const page of [html, services]) expect(page).toContain(`>${s.title}</h2>`);
+});
+
+test('reviews always say that the names are changed', async () => {
+	for (const path of ['/', '/parents']) {
+		const { html } = await site.get(path);
+		expect(html).toContain('<blockquote');
+		expect(html).toContain(NAMES_CHANGED);
+	}
+});
+test('the opening hours are on the contact page and in the footer', async () => {
+	expect((await site.get('/contact')).html.split(HOURS).length).toBeGreaterThan(2);
+	expect((await site.get('/terms')).html).toContain(HOURS);
 });
